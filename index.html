@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NEXORA LMS — Admin</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- =========================
+       SIDEBAR TOGGLE STYLE
+  ========================== -->
+  <style>
+
+    /* Tombol menu */
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 42px;
+      height: 42px;
+
+      border: 0;
+      border-radius: 12px;
+
+      background: #f4f4fb;
+      color: #4f46e5;
+
+      font-size: 20px;
+      cursor: pointer;
+
+      transition: all 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      background: #e9e7ff;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle:active {
+      transform: scale(0.96);
+    }
+
+
+    /* =========================
+       DESKTOP SIDEBAR COLLAPSE
+    ========================== */
+
+    @media (min-width: 901px) {
+
+      .app-shell.sidebar-collapsed .sidebar {
+        width: 88px;
+      }
+
+      .app-shell.sidebar-collapsed .sidebar .brand {
+        justify-content: center;
+      }
+
+      .app-shell.sidebar-collapsed .sidebar .brand > div:last-child,
+      .app-shell.sidebar-collapsed .sidebar .nav-label,
+      .app-shell.sidebar-collapsed .sidebar .nav-item,
+      .app-shell.sidebar-collapsed .sidebar .sidebar-footer {
+        font-size: 0;
+      }
+
+      .app-shell.sidebar-collapsed .sidebar .nav-item {
+        padding-left: 0;
+        padding-right: 0;
+        justify-content: center;
+      }
+
+      .app-shell.sidebar-collapsed .sidebar .brand-mark {
+        margin: 0;
+      }
+
+      .app-shell.sidebar-collapsed .main-content {
+        width: calc(100% - 88px);
+      }
+
+    }
+
+
+    /* =========================
+       MOBILE SIDEBAR
+    ========================== */
+
+    @media (max-width: 900px) {
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        position: fixed !important;
+
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        z-index: 1000;
+
+        transform: translateX(-105%);
+
+        transition: transform 0.25s ease;
+
+        box-shadow:
+          0 20px 50px rgba(31, 35, 68, 0.18);
+      }
+
+      .app-shell.sidebar-open .sidebar {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        width: 100% !important;
+      }
+
+
+      /* Overlay */
+
+      .sidebar-overlay {
+        position: fixed;
+
+        inset: 0;
+
+        z-index: 999;
+
+        background: rgba(24, 28, 52, 0.25);
+
+        backdrop-filter: blur(3px);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s ease;
+      }
+
+      .app-shell.sidebar-open .sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+      }
+
+    }
+
+
+    /* =========================
+       SMALL SCREEN
+    ========================== */
+
+    @media (max-width: 600px) {
+
+      .topbar {
+        gap: 10px;
+      }
+
+      .topbar .search {
+        flex: 1;
+      }
+
+      .semester {
+        display: none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+  <div class="app-shell" id="appShell">
+
+
+    <!-- =========================
+         SIDEBAR OVERLAY
+    ========================== -->
+
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside
+      class="sidebar"
+      id="sidebar"
+    >
+
+      <div class="brand">
+
+        <div class="brand-mark">
+          N
+        </div>
+
+        <div>
+
+          <strong>
+            NEXORA LMS
+          </strong>
+
+          <span>
+            Higher Ed Administration
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <nav class="nav" aria-label="Navigasi utama">
+<p class="nav-label">OVERVIEW</p>
+<a class="nav-item active" href="index.html" aria-current="page">Dashboard</a>
+<p class="nav-label">ACADEMIC</p>
+<a class="nav-item" href="pages/master-mata-kuliah.html">Mata Kuliah</a>
+<a class="nav-item" href="pages/kelas.html">Kelas Perkuliahan</a>
+<a class="nav-item" href="pages/module.html?module=materials">Materi Pembelajaran</a>
+<a class="nav-item" href="pages/module.html?module=schedules">Jadwal Kuliah</a>
+<p class="nav-label">PEOPLE</p>
+<a class="nav-item" href="pages/data-master.html">Mahasiswa</a>
+<a class="nav-item" href="pages/dosen.html">Dosen</a>
+<p class="nav-label">ASSESSMENT</p>
+<a class="nav-item" href="pages/module.html?module=assignments">Tugas</a>
+<a class="nav-item" href="pages/module.html?module=submissions">Pengumpulan</a>
+<a class="nav-item" href="pages/module.html?module=exams">Ujian</a>
+<a class="nav-item" href="pages/module.html?module=grades">Nilai</a>
+<p class="nav-label">REPORTS</p>
+<a class="nav-item" href="pages/report.html">Laporan Akademik</a>
+<p class="nav-label">SYSTEM</p>
+<a class="nav-item" href="pages/module.html?module=announcements">Pengumuman</a>
+<a class="nav-item" href="pages/module.html?module=settings">Pengaturan</a>
+<p class="nav-label">ACCOUNT</p>
+<a class="nav-item" href="login.html">Keluar</a>
+</nav>
+
+
+      <!-- SIDEBAR FOOTER -->
+
+      <div class="sidebar-footer">
+
+        <span>
+          © 2026 NEXORA LMS
+        </span>
+
+      </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+      <!-- =========================
+           TOPBAR
+      ========================== -->
+
+      <header class="topbar">
+
+
+        <!-- SIDEBAR TOGGLE -->
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Buka menu"
+          aria-expanded="true"
+        >
+          ☰
+        </button>
+
+
+        <!-- SEARCH -->
+
+        <div class="search">
+          Cari data mahasiswa, dosen, mata kuliah...
+        </div>
+
+
+        <!-- TOPBAR ACTIONS -->
+
+        <div class="topbar-actions">
+
+          <span class="semester">
+            ● Semester Ganjil 2026/2027
+          </span>
+
+          <span class="avatar">
+            MR
+          </span>
+
+        </div>
+
+      </header>
+
+
+      <!-- =========================
+           PAGE CONTENT
+      ========================== -->
+
+      <section class="content">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+          <div>
+
+            <p class="eyebrow">
+              Pusat Kendali Akademik Terpadu
+            </p>
+
+            <h1>
+              Selamat datang kembali, Administrator
+            </h1>
+
+            <p>
+              Pantau performa akademik dan aktivitas kampus
+              dalam satu ekosistem.
+            </p>
+
+          </div>
+
+
+          <button
+            class="btn btn-primary"
+            type="button"
+          >
+            Unduh Rekap
+          </button>
+
+        </div>
+
+
+        <!-- =========================
+             STATISTICS
+        ========================== -->
+
+        <div class="stats-grid">
+
+
+          <article class="card stat-card">
+
+            <span>
+              Total Mahasiswa
+            </span>
+
+            <strong id="totalStudentsValue" data-stat="totalStudents">
+              0
+            </strong>
+
+            <small>
+              +8.4% semester ini
+            </small>
+
+          </article>
+
+
+          <article class="card stat-card">
+
+            <span>
+              Total Dosen
+            </span>
+
+            <strong data-stat="totalLecturers">
+              0
+            </strong>
+
+            <small>
+              Pengajar aktif
+            </small>
+
+          </article>
+
+
+          <article class="card stat-card">
+
+            <span>
+              Mata Kuliah Aktif
+            </span>
+
+            <strong data-stat="totalCourses">
+              0
+            </strong>
+
+            <small>
+              Kurikulum 2026
+            </small>
+
+          </article>
+
+
+          <article class="card stat-card">
+
+            <span>
+              Kelas Perkuliahan
+            </span>
+
+            <strong data-stat="totalClasses">
+              0
+            </strong>
+
+            <small>
+              Kelas terdaftar dalam sistem
+            </small>
+
+          </article>
+
+        </div>
+
+
+        <!-- =========================
+             DASHBOARD GRID
+        ========================== -->
+
+        <div class="dashboard-grid">
+
+
+          <!-- REGISTRATION CHART -->
+
+          <article class="card chart-card">
+
+            <div class="card-heading">
+
+              <div>
+
+                <h2>
+                  Tren Registrasi & Mahasiswa Aktif
+                </h2>
+
+                <p>
+                  Ringkasan aktivitas semester berjalan · tren bulanan masih berupa ilustrasi demo
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="chart-container">
+
+              <canvas
+                id="registrationChart"
+              ></canvas>
+
+            </div>
+
+          </article>
+
+
+          <!-- RECENT ACTIVITY -->
+
+          <article class="card">
+
+            <div class="card-heading">
+
+              <div>
+
+                <h2>
+                  Aktivitas Terbaru
+                </h2>
+
+                <p>
+                  Aktivitas akademik terakhir
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <ul class="activity-list">
+
+              <li>
+                <b>
+                  Mahasiswa baru terdaftar
+                </b>
+
+                <span>
+                  2 menit lalu
+                </span>
+              </li>
+
+
+              <li>
+                <b>
+                  Tugas berhasil dikumpulkan
+                </b>
+
+                <span>
+                  15 menit lalu
+                </span>
+              </li>
+
+
+              <li>
+                <b>
+                  Nilai diperbarui dosen
+                </b>
+
+                <span>
+                  1 jam lalu
+                </span>
+              </li>
+
+            </ul>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           FOOTER
+      ========================== -->
+
+      <footer class="footer">
+
+        NEXORA LMS · Learning Management & Academic Platform
+
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- =========================
+       CHART.JS
+  ========================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+  <!-- =========================
+       EXISTING APP.JS
+  ========================== -->
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/demo-seed.js"></script><script src="assets/js/final-seed.js"></script>
+  <script src="assets/js/final-access.js"></script>
+
+
+  <!-- =========================
+       SIDEBAR TOGGLE SCRIPT
+  ========================== -->
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        const appShell =
+          document.getElementById("appShell");
+
+        const menuToggle =
+          document.getElementById("menuToggle");
+
+        const sidebarOverlay =
+          document.getElementById("sidebarOverlay");
+
+
+        if (!appShell || !menuToggle) {
+          return;
+        }
+
+
+        /* =========================
+           TOGGLE SIDEBAR
+        ========================== */
+
+        function toggleSidebar() {
+
+          const isMobile =
+            window.innerWidth <= 900;
+
+
+          if (isMobile) {
+
+            appShell.classList.toggle(
+              "sidebar-open"
+            );
+
+          } else {
+
+            appShell.classList.toggle(
+              "sidebar-collapsed"
+            );
+
+          }
+
+
+          updateButtonState();
+
+        }
+
+
+        /* =========================
+           UPDATE ACCESSIBILITY
+        ========================== */
+
+        function updateButtonState() {
+
+          const isMobile =
+            window.innerWidth <= 900;
+
+          let isOpen;
+
+
+          if (isMobile) {
+
+            isOpen =
+              appShell.classList.contains(
+                "sidebar-open"
+              );
+
+          } else {
+
+            isOpen =
+              !appShell.classList.contains(
+                "sidebar-collapsed"
+              );
+
+          }
+
+
+          menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+          );
+
+
+          menuToggle.setAttribute(
+            "aria-label",
+            isOpen
+              ? "Tutup menu"
+              : "Buka menu"
+          );
+
+        }
+
+
+        /* =========================
+           BUTTON CLICK
+        ========================== */
+
+        menuToggle.addEventListener(
+          "click",
+          toggleSidebar
+        );
+
+
+        /* =========================
+           OVERLAY CLICK
+        ========================== */
+
+        if (sidebarOverlay) {
+
+          sidebarOverlay.addEventListener(
+            "click",
+            function () {
+
+              appShell.classList.remove(
+                "sidebar-open"
+              );
+
+              updateButtonState();
+
+            }
+          );
+
+        }
+
+
+        /* =========================
+           CLOSE MOBILE SIDEBAR
+           AFTER CLICKING NAVIGATION
+        ========================== */
+
+        const navItems =
+          document.querySelectorAll(
+            ".nav-item"
+          );
+
+
+        navItems.forEach(
+          function (item) {
+
+            item.addEventListener(
+              "click",
+              function () {
+
+                if (
+                  window.innerWidth <= 900
+                ) {
+
+                  appShell.classList.remove(
+                    "sidebar-open"
+                  );
+
+                  updateButtonState();
+
+                }
+
+              }
+            );
+
+          }
+        );
+
+
+        /* =========================
+           RESPONSIVE RESET
+        ========================== */
+
+        window.addEventListener(
+          "resize",
+          function () {
+
+            if (
+              window.innerWidth > 900
+            ) {
+
+              appShell.classList.remove(
+                "sidebar-open"
+              );
+
+            } else {
+
+              appShell.classList.remove(
+                "sidebar-collapsed"
+              );
+
+            }
+
+            updateButtonState();
+
+          }
+        );
+
+
+        updateButtonState();
+
+      }
+
+    );
+
+  </script>
+
+</body>
+</html>

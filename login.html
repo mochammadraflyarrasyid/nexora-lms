@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Login — NEXORA LMS</title>
+
+  <link
+    rel="stylesheet"
+    href="assets/css/style.css"
+  >
+
+  <style>
+    /* =====================================================
+       NEXORA LMS — LOGIN
+    ====================================================== */
+
+    body.login-page {
+      min-height: 100vh;
+      background:
+        radial-gradient(
+          circle at top left,
+          rgba(79, 70, 229, 0.12),
+          transparent 35%
+        ),
+        radial-gradient(
+          circle at bottom right,
+          rgba(99, 102, 241, 0.10),
+          transparent 35%
+        ),
+        #f4f5fa;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 24px;
+    }
+
+    .login-wrapper {
+      width: min(1050px, 100%);
+
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+
+      background: #ffffff;
+
+      border: 1px solid #eaecf0;
+      border-radius: 28px;
+
+      overflow: hidden;
+
+      box-shadow:
+        0 30px 80px rgba(23, 32, 51, 0.12);
+    }
+
+    /* =====================================================
+       LEFT PANEL
+    ====================================================== */
+
+    .login-brand-panel {
+      position: relative;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      min-height: 620px;
+
+      padding: 48px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #4f46e5 0%,
+          #6366f1 55%,
+          #818cf8 100%
+        );
+
+      color: #ffffff;
+
+      overflow: hidden;
+    }
+
+    .login-brand-panel::before,
+    .login-brand-panel::after {
+      content: "";
+
+      position: absolute;
+
+      border-radius: 50%;
+
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .login-brand-panel::before {
+      width: 300px;
+      height: 300px;
+
+      right: -120px;
+      top: -100px;
+    }
+
+    .login-brand-panel::after {
+      width: 240px;
+      height: 240px;
+
+      left: -110px;
+      bottom: -100px;
+    }
+
+    .login-brand {
+      position: relative;
+      z-index: 1;
+
+      display: flex;
+      align-items: center;
+
+      gap: 14px;
+    }
+
+    .login-brand-mark {
+      width: 52px;
+      height: 52px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 16px;
+
+      background: rgba(255, 255, 255, 0.18);
+
+      border: 1px solid rgba(255, 255, 255, 0.22);
+
+      font-size: 22px;
+      font-weight: 800;
+
+      backdrop-filter: blur(10px);
+    }
+
+    .login-brand strong {
+      display: block;
+
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .login-brand span {
+      display: block;
+
+      margin-top: 4px;
+
+      font-size: 12px;
+
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .login-hero {
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-hero .eyebrow {
+      margin-bottom: 12px;
+
+      color: rgba(255, 255, 255, 0.72);
+
+      font-size: 11px;
+      font-weight: 700;
+
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .login-hero h1 {
+      max-width: 430px;
+
+      margin: 0;
+
+      font-size: clamp(32px, 4vw, 48px);
+
+      line-height: 1.08;
+
+      letter-spacing: -0.045em;
+    }
+
+    .login-hero p {
+      max-width: 430px;
+
+      margin: 18px 0 0;
+
+      color: rgba(255, 255, 255, 0.78);
+
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .login-footer {
+      position: relative;
+      z-index: 1;
+
+      color: rgba(255, 255, 255, 0.65);
+
+      font-size: 11px;
+    }
+
+    /* =====================================================
+       RIGHT PANEL
+    ====================================================== */
+
+    .login-form-panel {
+      display: flex;
+      align-items: center;
+
+      padding: 48px;
+    }
+
+    .login-form-container {
+      width: 100%;
+      max-width: 430px;
+
+      margin: 0 auto;
+    }
+
+    .login-heading {
+      margin-bottom: 28px;
+    }
+
+    .login-heading h2 {
+      margin: 0 0 8px;
+
+      color: #172033;
+
+      font-size: 28px;
+      letter-spacing: -0.035em;
+    }
+
+    .login-heading p {
+      margin: 0;
+
+      color: #667085;
+
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .login-form {
+      display: grid;
+
+      gap: 18px;
+    }
+
+    .login-field {
+      display: grid;
+
+      gap: 8px;
+    }
+
+    .login-field label {
+      color: #344054;
+
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .login-input {
+      width: 100%;
+
+      min-height: 48px;
+
+      padding: 12px 14px;
+
+      border: 1px solid #d9dde7;
+      border-radius: 13px;
+
+      outline: none;
+
+      background: #ffffff;
+
+      color: #172033;
+
+      font: inherit;
+
+      transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .login-input:focus {
+      border-color: #4f46e5;
+
+      box-shadow:
+        0 0 0 3px rgba(79, 70, 229, 0.10);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper .login-input {
+      padding-right: 52px;
+    }
+
+    .password-toggle {
+      position: absolute;
+
+      top: 50%;
+      right: 10px;
+
+      transform: translateY(-50%);
+
+      width: 36px;
+      height: 36px;
+
+      border: 0;
+      border-radius: 10px;
+
+      background: transparent;
+
+      color: #667085;
+
+      cursor: pointer;
+    }
+
+    .password-toggle:hover {
+      background: #f4f5fa;
+
+      color: #4f46e5;
+    }
+
+    .login-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 12px;
+
+      margin-top: -2px;
+    }
+
+    .login-remember {
+      display: flex;
+      align-items: center;
+
+      gap: 8px;
+
+      color: #667085;
+
+      font-size: 12px;
+    }
+
+    .login-remember input {
+      accent-color: #4f46e5;
+    }
+
+    .login-demo-info {
+      padding: 14px 16px;
+
+      border: 1px solid #e7e7f5;
+      border-radius: 14px;
+
+      background: #f8f8ff;
+
+      color: #667085;
+
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .login-demo-info strong {
+      color: #4f46e5;
+    }
+
+    .login-error {
+      display: none;
+
+      padding: 12px 14px;
+
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+
+      background: #fef2f2;
+
+      color: #b42318;
+
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .login-button {
+      width: 100%;
+
+      min-height: 50px;
+
+      border: 0;
+      border-radius: 13px;
+
+      background: #4f46e5;
+
+      color: #ffffff;
+
+      font: inherit;
+      font-weight: 700;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 10px 24px rgba(79, 70, 229, 0.18);
+
+      transition:
+        transform 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .login-button:hover {
+      background: #4338ca;
+
+      transform: translateY(-1px);
+
+      box-shadow:
+        0 14px 28px rgba(79, 70, 229, 0.22);
+    }
+
+    .login-button:active {
+      transform: scale(0.98);
+    }
+
+    .login-demo-accounts {
+      margin-top: 24px;
+    }
+
+    .login-demo-title {
+      margin-bottom: 10px;
+
+      color: #98a2b3;
+
+      font-size: 10px;
+      font-weight: 700;
+
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .demo-account {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 12px;
+
+      padding: 10px 12px;
+
+      border: 1px solid #eaecf0;
+      border-radius: 11px;
+
+      background: #ffffff;
+
+      cursor: pointer;
+
+      transition:
+        background 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    .demo-account + .demo-account {
+      margin-top: 8px;
+    }
+
+    .demo-account:hover {
+      background: #f8f8ff;
+
+      border-color: #c7c5ff;
+    }
+
+    .demo-account-info strong {
+      display: block;
+
+      color: #344054;
+
+      font-size: 12px;
+    }
+
+    .demo-account-info span {
+      display: block;
+
+      margin-top: 2px;
+
+      color: #98a2b3;
+
+      font-size: 10px;
+    }
+
+    .demo-account-role {
+      padding: 5px 8px;
+
+      border-radius: 999px;
+
+      background: #f0efff;
+
+      color: #4f46e5;
+
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 850px) {
+      .login-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .login-brand-panel {
+        min-height: auto;
+
+        padding: 34px;
+      }
+
+      .login-hero {
+        margin-top: 60px;
+      }
+
+      .login-footer {
+        margin-top: 60px;
+      }
+
+      .login-form-panel {
+        padding: 34px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body.login-page {
+        padding: 12px;
+      }
+
+      .login-wrapper {
+        border-radius: 22px;
+      }
+
+      .login-brand-panel,
+      .login-form-panel {
+        padding: 26px;
+      }
+
+      .login-hero h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+
+</head>
+
+
+<body class="login-page">
+
+  <main class="login-wrapper">
+
+    <!-- =================================================
+         BRAND PANEL
+    ================================================== -->
+
+    <section class="login-brand-panel">
+
+      <div class="login-brand">
+
+        <div class="login-brand-mark">
+          N
+        </div>
+
+        <div>
+          <strong>NEXORA LMS</strong>
+          <span>Higher Education Learning Management System</span>
+        </div>
+
+      </div>
+
+
+      <div class="login-hero">
+
+        <div class="eyebrow">
+          Academic Platform
+        </div>
+
+        <h1>
+          Satu ruang untuk seluruh aktivitas akademik.
+        </h1>
+
+        <p>
+          Kelola pembelajaran, mahasiswa, dosen,
+          kelas, penilaian, dan aktivitas akademik
+          melalui satu platform NEXORA LMS.
+        </p>
+
+      </div>
+
+
+      <div class="login-footer">
+        © 2026 NEXORA LMS · Neo-Soft Academic
+      </div>
+
+    </section>
+
+
+    <!-- =================================================
+         LOGIN FORM
+    ================================================== -->
+
+    <section class="login-form-panel">
+
+      <div class="login-form-container">
+
+        <div class="login-heading">
+
+          <h2>
+            Selamat datang kembali
+          </h2>
+
+          <p>
+            Masuk menggunakan akun NEXORA LMS Anda.
+          </p>
+
+        </div>
+
+
+        <form
+          class="login-form"
+          id="loginForm"
+        >
+
+          <div class="login-field">
+
+            <label for="loginEmail">
+              Email
+            </label>
+
+            <input
+              class="login-input"
+              id="loginEmail"
+              type="email"
+              placeholder="nama@nexora.ac.id"
+              autocomplete="username"
+              required
+            >
+
+          </div>
+
+
+          <div class="login-field">
+
+            <label for="loginPassword">
+              Password
+            </label>
+
+            <div class="password-wrapper">
+
+              <input
+                class="login-input"
+                id="loginPassword"
+                type="password"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+                required
+              >
+
+              <button
+                class="password-toggle"
+                id="passwordToggle"
+                type="button"
+                aria-label="Tampilkan password"
+              >
+                👁
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div
+            class="login-error"
+            id="loginError"
+          >
+            Email atau password tidak sesuai.
+          </div>
+
+
+          <div class="login-options">
+
+            <label class="login-remember">
+
+              <input
+                type="checkbox"
+                id="rememberLogin"
+              >
+
+              Ingat saya
+
+            </label>
+
+          </div>
+
+
+          <button
+            class="login-button"
+            type="submit"
+          >
+            Masuk ke NEXORA LMS
+          </button>
+
+
+          <div class="login-demo-info">
+
+            <strong>Mode Demo</strong><br>
+
+            Gunakan salah satu akun demo
+            di bawah untuk mencoba setiap role.
+
+          </div>
+
+        </form>
+
+
+        <!-- =================================================
+             DEMO ACCOUNTS
+        ================================================== -->
+
+        <div class="login-demo-accounts">
+          <div class="login-demo-title">Pilih Akun Demo</div>
+          <p style="font-size:12px;color:#7b879d;line-height:1.5;margin:0 0 10px">Cari nama mahasiswa atau dosen untuk masuk sebagai akun masing-masing. Password akun demo personal: <b>demo123</b>.</p>
+          <input id="demoAccountSearch" class="login-input" type="search" placeholder="Cari nama / NIM / email..." style="margin-bottom:10px">
+          <div id="demoAccountList" style="display:grid;gap:8px;max-height:260px;overflow:auto;padding-right:4px"></div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       LOGIN JAVASCRIPT
+  ====================================================== -->
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/demo-seed.js"></script><script src="assets/js/final-seed.js"></script>
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        // Logout harus menghapus sesi sebelum pemeriksaan auto-login.
+        if (new URLSearchParams(window.location.search).get("logout") === "1") {
+          localStorage.removeItem("nexora_login_session");
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        const loginForm =
+          document.getElementById("loginForm");
+
+        const loginEmail =
+          document.getElementById("loginEmail");
+
+        const loginPassword =
+          document.getElementById("loginPassword");
+
+        const loginError =
+          document.getElementById("loginError");
+
+        const passwordToggle =
+          document.getElementById("passwordToggle");
+
+        const rememberLogin =
+          document.getElementById("rememberLogin");
+
+
+        /*
+         * ===================================================
+         * AKUN DEMO
+         * ===================================================
+         */
+
+        const demoAccounts = [
+          { email: "admin@nexora.ac.id", password: "admin123", role: "admin", name: "Administrator NEXORA" },
+          ...((window.NEXORA?.getLecturers?.() || []).map((person, i) => ({
+            email: String(person.email || `dosen${i+1}@nexora.ac.id`).toLowerCase(), password: "demo123", role: "dosen",
+            name: person.name || `Dosen ${i+1}`, lecturerId: person.id, lecturerName: person.name, personId: person.id
+          }))),
+          ...((window.NEXORA?.getStudents?.() || []).map((person, i) => ({
+            email: String(person.email || `mahasiswa${i+1}@student.nexora.ac.id`).toLowerCase(), password: "demo123", role: "mahasiswa",
+            name: person.name || `Mahasiswa ${i+1}`, studentId: person.nim || person.id, studentRecordId: person.id, nim: person.nim, personId: person.id
+          }))),
+          { email: "dosen@nexora.ac.id", password: "dosen123", role: "dosen", name: "Dosen NEXORA", lecturerId: "dsn_fajar" },
+          { email: "mahasiswa@nexora.ac.id", password: "mahasiswa123", role: "mahasiswa", name: "Mahasiswa NEXORA", studentId: "2301082001" }
+        ];
+        const demoList = document.getElementById("demoAccountList");
+        const demoSearch = document.getElementById("demoAccountSearch");
+        function renderDemoAccounts(query = "") {
+          if (!demoList) return;
+          const q = query.trim().toLowerCase();
+          const studentsForSemester = window.NEXORA?.getStudents?.() || [];
+          const semesterLabel = account => {
+            if (account.role !== "mahasiswa") return account.role === "dosen" ? "Dosen pengampu" : "Akun administrator";
+            const st = studentsForSemester.find(x => String(x.id) === String(account.studentRecordId) || String(x.nim) === String(account.nim || account.studentId));
+            const n = Number(String(st?.semesterId || "").replace("sem_", "")) || 1;
+            return `Mahasiswa · Semester ${n}`;
+          };
+          const shown = demoAccounts.filter(account => `${account.name} ${account.email} ${account.nim || account.studentId || ""} ${account.role} ${semesterLabel(account)}`.toLowerCase().includes(q)).slice(0, 100);
+          demoList.innerHTML = shown.map(account => `<button class="demo-account" type="button" data-demo-index="${demoAccounts.indexOf(account)}" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left"><span class="demo-account-info"><strong>${account.name}</strong><span>${account.nim ? account.nim + " · " : ""}${account.email}</span><small class="demo-account-meta">${semesterLabel(account)}</small></span><span class="demo-account-role">PILIH & MASUK</span></button>`).join("") || '<p style="font-size:12px;color:#7b879d">Akun tidak ditemukan.</p>';
+          demoList.querySelectorAll("[data-demo-index]").forEach(button => button.addEventListener("click", () => {
+            const account = demoAccounts[Number(button.dataset.demoIndex)];
+            const session = {loggedIn:true,email:account.email,name:account.name,role:account.role,lecturerId:account.lecturerId||null,studentId:account.studentId||null,studentRecordId:account.studentRecordId||null,personId:account.personId||null,nim:account.nim||null,loginAt:new Date().toISOString()};
+            localStorage.setItem("nexora_login_session",JSON.stringify(session));
+            window.location.href=getRoleDestination(account.role);
+          }));
+        }
+        renderDemoAccounts();
+        demoSearch?.addEventListener("input", () => renderDemoAccounts(demoSearch.value));
+
+
+
+        /*
+         * ===================================================
+         * REDIRECT ROLE
+         * ===================================================
+         */
+
+        function getRoleDestination(role) {
+
+          if (role === "admin") {
+            return "index.html";
+          }
+
+          if (role === "dosen") {
+            return "index.html";
+          }
+
+          if (role === "mahasiswa") {
+            return "index.html";
+          }
+
+          return "index.html";
+        }
+
+
+        /*
+         * ===================================================
+         * AUTO LOGIN
+         * ===================================================
+         */
+
+        const savedLogin =
+          localStorage.getItem(
+            "nexora_login_session"
+          );
+
+        if (savedLogin) {
+
+          try {
+
+            const session =
+              JSON.parse(savedLogin);
+
+            if (
+              session &&
+              session.loggedIn === true &&
+              session.role
+            ) {
+
+              window.location.href =
+                getRoleDestination(
+                  session.role
+                );
+
+              return;
+            }
+
+          } catch (error) {
+
+            localStorage.removeItem(
+              "nexora_login_session"
+            );
+
+          }
+
+        }
+
+
+        /*
+         * ===================================================
+         * SHOW / HIDE PASSWORD
+         * ===================================================
+         */
+
+        passwordToggle.addEventListener(
+          "click",
+          function () {
+
+            const isPassword =
+              loginPassword.type === "password";
+
+            loginPassword.type =
+              isPassword
+                ? "text"
+                : "password";
+
+            passwordToggle.textContent =
+              isPassword
+                ? "🙈"
+                : "👁";
+
+          }
+        );
+
+
+        /*
+         * ===================================================
+         * LOGIN
+         * ===================================================
+         */
+
+        loginForm.addEventListener(
+          "submit",
+          function (event) {
+
+            event.preventDefault();
+
+
+            const email =
+              loginEmail.value
+                .trim()
+                .toLowerCase();
+
+            const password =
+              loginPassword.value;
+
+
+            const account =
+              demoAccounts.find(
+                function (item) {
+
+                  return (
+                    item.email === email &&
+                    item.password === password
+                  );
+
+                }
+              );
+
+
+            if (!account) {
+
+              loginError.classList.add(
+                "show"
+              );
+
+              return;
+            }
+
+
+            /*
+             * Simpan session login
+             */
+
+            const session = {
+
+              loggedIn: true,
+
+              email:
+                account.email,
+
+              name:
+                account.name,
+
+              role:
+                account.role,
+
+              lecturerId: account.lecturerId || null,
+              studentId: account.studentId || null,
+              studentRecordId: account.studentRecordId || null,
+              personId: account.personId || null,
+              nim: account.nim || null,
+
+              loginAt:
+                new Date().toISOString()
+
+            };
+
+
+            /*
+             * Ingat saya:
+             *
+             * Untuk tahap mock/localStorage,
+             * session tetap disimpan agar
+             * perpindahan halaman role
+             * tetap bekerja.
+             */
+
+            localStorage.setItem(
+              "nexora_login_session",
+              JSON.stringify(session)
+            );
+
+
+            /*
+             * Redirect
+             */
+
+            window.location.href =
+              getRoleDestination(
+                account.role
+              );
+
+          }
+        );
+
+      }
+    );
+
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Tambah Mahasiswa — NEXORA LMS
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="../assets/css/style.css"
+  >
+
+  <style>
+
+    /* =====================================================
+       NEXORA LMS — FORM MAHASISWA
+       PAGE-SCOPED ENHANCEMENT
+       ===================================================== */
+
+    .student-form-page{
+      --primary:#5548e8;
+      --primary-soft:#efedff;
+      --text:#172033;
+      --muted:#667085;
+      --border:#eaecf0;
+      --success:#12b76a;
+      --success-soft:#ecfdf3;
+      --danger:#e11d48;
+      --danger-soft:#fff1f2;
+    }
+
+    .student-form-page .page-heading{
+      margin-bottom:22px;
+    }
+
+    .student-form-page .page-heading h1{
+      margin-bottom:5px;
+    }
+
+    .student-form-page .page-heading p:last-child{
+      margin:0;
+      color:var(--muted);
+    }
+
+    /* FORM CARD */
+
+    .student-form-card{
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:#fff;
+      box-shadow:0 5px 18px rgba(16,24,40,.035);
+    }
+
+    .student-form-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:20px 22px;
+      border-bottom:1px solid var(--border);
+    }
+
+    .student-form-header-left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .student-form-icon{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:40px;
+      height:40px;
+      border-radius:11px;
+      background:var(--primary-soft);
+      color:var(--primary);
+      font-size:18px;
+      font-weight:800;
+    }
+
+    .student-form-header h2{
+      margin:0;
+      color:var(--text);
+      font-size:15px;
+      font-weight:800;
+    }
+
+    .student-form-header p{
+      margin:4px 0 0;
+      color:#98a2b3;
+      font-size:10px;
+    }
+
+    .student-form-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 9px;
+      border-radius:999px;
+      background:var(--success-soft);
+      color:var(--success);
+      font-size:8px;
+      font-weight:800;
+      white-space:nowrap;
+    }
+
+    .student-form-badge:before{
+      content:"";
+      width:5px;
+      height:5px;
+      border-radius:50%;
+      background:currentColor;
+    }
+
+    /* FORM BODY */
+
+    .student-form-body{
+      padding:22px;
+    }
+
+    .student-form-section{
+      margin-bottom:24px;
+    }
+
+    .student-form-section:last-child{
+      margin-bottom:0;
+    }
+
+    .student-form-section-heading{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:15px;
+    }
+
+    .student-form-section-title{
+      color:#344054;
+      font-size:11px;
+      font-weight:800;
+    }
+
+    .student-form-section-description{
+      margin-top:3px;
+      color:#98a2b3;
+      font-size:9px;
+    }
+
+    .student-form-required{
+      padding:4px 7px;
+      border-radius:999px;
+      background:#f9fafb;
+      color:#667085;
+      font-size:8px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .student-form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:15px;
+    }
+
+    .student-form-field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width:0;
+    }
+
+    .student-form-field.full{
+      grid-column:1/-1;
+    }
+
+    .student-form-field label{
+      color:#344054;
+      font-size:9px;
+      font-weight:800;
+    }
+
+    .student-form-field label span{
+      color:var(--danger);
+    }
+
+    .student-form-input,
+    .student-form-select{
+      width:100%;
+      min-height:42px;
+      padding:0 11px;
+      border:1px solid #d0d5dd;
+      border-radius:9px;
+      background:#fff;
+      color:#344054;
+      font-family:inherit;
+      font-size:10px;
+      outline:none;
+      box-sizing:border-box;
+      transition:
+        border-color .15s ease,
+        box-shadow .15s ease;
+    }
+
+    .student-form-input::placeholder{
+      color:#b1b8c4;
+    }
+
+    .student-form-input:focus,
+    .student-form-select:focus{
+      border-color:#a8a1ff;
+      box-shadow:0 0 0 3px rgba(85,72,232,.09);
+    }
+
+    .student-form-input.error,
+    .student-form-select.error{
+      border-color:#f04438;
+      box-shadow:0 0 0 3px rgba(240,68,56,.07);
+    }
+
+    .student-form-helper{
+      color:#98a2b3;
+      font-size:8px;
+      line-height:1.5;
+    }
+
+    .student-form-helper.success{
+      color:var(--success);
+    }
+
+    .student-form-error{
+      display:none;
+      color:var(--danger);
+      font-size:8px;
+      line-height:1.4;
+    }
+
+    .student-form-error.show{
+      display:block;
+    }
+
+    .student-form-select{
+      cursor:pointer;
+    }
+
+    /* RADIO */
+
+    .student-gender-group{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .student-gender-option{
+      position:relative;
+    }
+
+    .student-gender-option input{
+      position:absolute;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .student-gender-option label{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      min-height:40px;
+      padding:0 13px;
+      border:1px solid #d0d5dd;
+      border-radius:9px;
+      color:#475467;
+      font-size:10px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.15s ease;
+    }
+
+    .student-gender-option label:before{
+      content:"";
+      width:13px;
+      height:13px;
+      border:1.5px solid #98a2b3;
+      border-radius:50%;
+      box-sizing:border-box;
+    }
+
+    .student-gender-option input:checked + label{
+      border-color:#a8a1ff;
+      background:var(--primary-soft);
+      color:var(--primary);
+    }
+
+    .student-gender-option input:checked + label:before{
+      border:4px solid var(--primary);
+    }
+
+    /* SUMMARY */
+
+    .student-preview{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:10px;
+      margin-top:18px;
+      padding:13px;
+      border:1px solid #eaecf0;
+      border-radius:11px;
+      background:#fbfcfd;
+    }
+
+    .student-preview-item{
+      min-width:0;
+    }
+
+    .student-preview-label{
+      margin-bottom:4px;
+      color:#98a2b3;
+      font-size:7px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .student-preview-value{
+      overflow:hidden;
+      color:#344054;
+      font-size:9px;
+      font-weight:700;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    /* ACTION */
+
+    .student-form-actions{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:16px 22px;
+      border-top:1px solid var(--border);
+      background:#fbfcfd;
+    }
+
+    .student-form-actions-left{
+      color:#98a2b3;
+      font-size:8px;
+      line-height:1.5;
+    }
+
+    .student-form-actions-right{
+      display:flex;
+      gap:8px;
+    }
+
+    .student-form-secondary,
+    .student-form-primary{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:40px;
+      padding:0 15px;
+      border-radius:9px;
+      font-family:inherit;
+      font-size:10px;
+      font-weight:800;
+      text-decoration:none;
+      cursor:pointer;
+      transition:.15s ease;
+    }
+
+    .student-form-secondary{
+      border:1px solid #d0d5dd;
+      background:#fff;
+      color:#344054;
+    }
+
+    .student-form-secondary:hover{
+      background:#f9fafb;
+    }
+
+    .student-form-primary{
+      border:1px solid var(--primary);
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .student-form-primary:hover{
+      filter:brightness(.96);
+      transform:translateY(-1px);
+    }
+
+    .student-form-primary:disabled{
+      opacity:.65;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    /* INFO */
+
+    .student-form-info-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+      margin-top:15px;
+    }
+
+    .student-form-info-card{
+      display:flex;
+      gap:10px;
+      padding:14px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#fff;
+    }
+
+    .student-form-info-icon{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 31px;
+      width:31px;
+      height:31px;
+      border-radius:8px;
+      background:var(--primary-soft);
+      color:var(--primary);
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .student-form-info-card strong{
+      display:block;
+      color:#344054;
+      font-size:9px;
+    }
+
+    .student-form-info-card span{
+      display:block;
+      margin-top:3px;
+      color:#98a2b3;
+      font-size:8px;
+      line-height:1.4;
+    }
+
+    /* TOAST */
+
+    .student-toast{
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      z-index:99999;
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      width:min(360px,calc(100vw - 44px));
+      padding:13px 14px;
+      border:1px solid #d1fadf;
+      border-radius:12px;
+      background:#fff;
+      box-shadow:0 15px 40px rgba(16,24,40,.14);
+      opacity:0;
+      transform:translateY(15px);
+      pointer-events:none;
+      transition:.2s ease;
+    }
+
+    .student-toast.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .student-toast-icon{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 25px;
+      width:25px;
+      height:25px;
+      border-radius:50%;
+      background:var(--success-soft);
+      color:var(--success);
+      font-size:12px;
+      font-weight:900;
+    }
+
+    .student-toast strong{
+      display:block;
+      color:#344054;
+      font-size:10px;
+    }
+
+    .student-toast span{
+      display:block;
+      margin-top:3px;
+      color:#667085;
+      font-size:8px;
+      line-height:1.4;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:850px){
+
+      .student-form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .student-form-field.full{
+        grid-column:auto;
+      }
+
+      .student-form-info-grid{
+        grid-template-columns:1fr;
+      }
+
+      .student-preview{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .student-form-header{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .student-form-body{
+        padding:16px;
+      }
+
+      .student-form-actions{
+        align-items:stretch;
+        flex-direction:column;
+      }
+
+      .student-form-actions-left{
+        max-width:100%;
+      }
+
+      .student-form-actions-right{
+        width:100%;
+      }
+
+      .student-form-secondary,
+      .student-form-primary{
+        flex:1;
+      }
+
+      .student-preview{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+<div class="app-shell">
+
+  <!-- =====================================================
+       SIDEBAR
+       ===================================================== -->
+
+  <aside class="sidebar">
+
+    <div class="brand">
+
+      <div class="brand-mark">
+        N
+      </div>
+
+      <div>
+
+        <strong>
+          NEXORA LMS
+        </strong>
+
+        <span>
+          Higher Ed Administration
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <nav class="nav" aria-label="Navigasi utama">
+<p class="nav-label">OVERVIEW</p>
+<a class="nav-item" href="../index.html">Dashboard</a>
+<p class="nav-label">ACADEMIC</p>
+<a class="nav-item" href="../pages/master-mata-kuliah.html">Mata Kuliah</a>
+<a class="nav-item" href="../pages/kelas.html">Kelas Perkuliahan</a>
+<a class="nav-item" href="../pages/module.html?module=materials">Materi Pembelajaran</a>
+<a class="nav-item" href="../pages/module.html?module=schedules">Jadwal Kuliah</a>
+<p class="nav-label">PEOPLE</p>
+<a class="nav-item active" href="../pages/data-master.html" aria-current="page">Mahasiswa</a>
+<a class="nav-item" href="../pages/dosen.html">Dosen</a>
+<p class="nav-label">ASSESSMENT</p>
+<a class="nav-item" href="../pages/module.html?module=assignments">Tugas</a>
+<a class="nav-item" href="../pages/module.html?module=submissions">Pengumpulan</a>
+<a class="nav-item" href="../pages/module.html?module=exams">Ujian</a>
+<a class="nav-item" href="../pages/module.html?module=grades">Nilai</a>
+<p class="nav-label">REPORTS</p>
+<a class="nav-item" href="../pages/report.html">Laporan Akademik</a>
+<p class="nav-label">SYSTEM</p>
+<a class="nav-item" href="../pages/module.html?module=announcements">Pengumuman</a>
+<a class="nav-item" href="../pages/module.html?module=settings">Pengaturan</a>
+<p class="nav-label">ACCOUNT</p>
+<a class="nav-item" href="../login.html">Keluar</a>
+</nav>
+
+
+    <div class="sidebar-footer">
+
+      <span>
+        © 2026 NEXORA LMS
+      </span>
+
+    </div>
+
+  </aside>
+
+
+  <!-- =====================================================
+       MAIN
+       ===================================================== -->
+
+  <main class="main-content student-form-page">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+      <div class="search">
+        Cari data akademik...
+      </div>
+
+      <div class="topbar-actions">
+
+        <span class="semester">
+          ● Semester Ganjil 2026/2027
+        </span>
+
+        <span class="avatar">
+          MR
+        </span>
+
+      </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <section class="content">
+
+      <!-- PAGE HEADING -->
+
+      <div class="page-heading">
+
+        <div>
+
+          <p class="eyebrow">
+            Mahasiswa
+          </p>
+
+          <h1>
+            Registrasi Mahasiswa Baru
+          </h1>
+
+          <p>
+            Masukkan data akademik dan profil mahasiswa.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================================
+           FORM
+           ================================================= -->
+
+      <form
+        class="student-form-card"
+        id="studentForm"
+        novalidate
+      >
+
+        <!-- FORM HEADER -->
+
+        <div class="student-form-header">
+
+          <div class="student-form-header-left">
+
+            <div class="student-form-icon">
+              +
+            </div>
+
+            <div>
+
+              <h2>
+                Informasi Mahasiswa
+              </h2>
+
+              <p>
+                Data akan disimpan ke database lokal NEXORA LMS.
+              </p>
+
+            </div>
+
+          </div>
+
+          <span class="student-form-badge">
+            Data Baru
+          </span>
+
+        </div>
+
+
+        <!-- FORM BODY -->
+
+        <div class="student-form-body">
+
+          <!-- =================================================
+               SECTION 01 — AKADEMIK
+               ================================================= -->
+
+          <section class="student-form-section">
+
+            <div class="student-form-section-heading">
+
+              <div>
+
+                <div class="student-form-section-title">
+                  01. Informasi Akademik
+                </div>
+
+                <div class="student-form-section-description">
+                  Identitas utama dan status akademik mahasiswa.
+                </div>
+
+              </div>
+
+              <span class="student-form-required">
+                Wajib Lengkap
+              </span>
+
+            </div>
+
+
+            <div class="student-form-grid">
+
+              <!-- NIM -->
+
+              <div class="student-form-field">
+
+                <label for="nim">
+                  Nomor Induk Mahasiswa
+                  <span>*</span>
+                </label>
+
+                <input
+                  class="student-form-input"
+                  name="nim"
+                  id="nim"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="12"
+                  placeholder="Contoh: 2601081045"
+                  required
+                >
+
+                <div class="student-form-helper">
+                  Gunakan nomor induk mahasiswa yang unik.
+                </div>
+
+                <div
+                  class="student-form-error"
+                  id="nimError"
+                >
+                  NIM wajib diisi.
+                </div>
+
+              </div>
+
+
+              <!-- NAMA -->
+
+              <div class="student-form-field">
+
+                <label for="name">
+                  Nama Lengkap
+                  <span>*</span>
+                </label>
+
+                <input
+                  class="student-form-input"
+                  name="name"
+                  id="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Nama mahasiswa"
+                  required
+                >
+
+                <div class="student-form-helper">
+                  Masukkan nama lengkap sesuai identitas mahasiswa.
+                </div>
+
+                <div
+                  class="student-form-error"
+                  id="nameError"
+                >
+                  Nama lengkap wajib diisi.
+                </div>
+
+              </div>
+
+
+              <!-- PROGRAM -->
+
+              <div class="student-form-field">
+
+                <label for="program">
+                  Program Studi
+                  <span>*</span>
+                </label>
+
+                <select
+                  class="student-form-select"
+                  name="program"
+                  id="program"
+                  required
+                >
+
+                  <option value="">
+                    Memuat Program Studi...
+                  </option>
+
+                </select>
+
+                <div class="student-form-helper">
+                  Data diambil dari Master Program Studi NEXORA.
+                </div>
+
+                <div
+                  class="student-form-error"
+                  id="programError"
+                >
+                  Program studi wajib dipilih.
+                </div>
+
+              </div>
+
+
+              <!-- ANGKATAN -->
+
+              <div class="student-form-field">
+
+                <label for="year">
+                  Angkatan
+                  <span>*</span>
+                </label>
+
+                <input
+                  class="student-form-input"
+                  name="year"
+                  id="year"
+                  type="number"
+                  inputmode="numeric"
+                  min="2000"
+                  max="2100"
+                  placeholder="2026"
+                  required
+                >
+
+                <div class="student-form-helper">
+                  Contoh: 2026.
+                </div>
+
+                <div
+                  class="student-form-error"
+                  id="yearError"
+                >
+                  Angkatan wajib diisi.
+                </div>
+
+              </div>
+
+
+              <!-- SEMESTER -->
+
+              <div class="student-form-field">
+
+                <label for="semester">
+                  Semester Saat Ini
+                  <span>*</span>
+                </label>
+
+                <select
+                  class="student-form-select"
+                  name="semester"
+                  id="semester"
+                  required
+                >
+
+                  <option value="">
+                    Memuat Semester...
+                  </option>
+
+                </select>
+
+                <div class="student-form-helper">
+                  Semester menentukan mata kuliah yang dapat diakses mahasiswa.
+                </div>
+
+                <div
+                  class="student-form-error"
+                  id="semesterError"
+                >
+                  Semester wajib dipilih.
+                </div>
+
+              </div>
+
+
+              <!-- REGULER -->
+
+              <div class="student-form-field">
+
+                <label for="regular">
+                  Reguler
+                  <span>*</span>
+                </label>
+
+                <select
+                  class="student-form-select"
+                  name="regular"
+                  id="regular"
+                  required
+                >
+
+                  <option value="">
+                    Memuat Reguler...
+                  </option>
+
+                </select>
+
+                <div class="student-form-helper">
+                  Menentukan pola perkuliahan dan jadwal offline mahasiswa.
+                </div>
+
+                <div
+                  class="student-form-error"
+                  id="regularError"
+                >
+                  Reguler wajib dipilih.
+                </div>
+
+              </div>
+
+
+              <!-- KELAS -->
+
+              <div class="student-form-field">
+
+                <label for="classCode">
+                  Kode Kelas
+                </label>
+
+                <input
+                  class="student-form-input"
+                  name="classCode"
+                  id="classCode"
+                  type="text"
+                  maxlength="30"
+                  placeholder="Contoh: 07TPLE018"
+                >
+
+                <div class="student-form-helper">
+                  Kode kelas dapat disesuaikan dengan kelas perkuliahan.
+                </div>
+
+              </div>
+
+
+              <!-- STATUS -->
+
+              <div class="student-form-field">
+
+                <label for="status">
+                  Status Mahasiswa
+                  <span>*</span>
+                </label>
+
+                <select
+                  class="student-form-select"
+                  name="status"
+                  id="status"
+                  required
+                >
+
+                  <option value="Aktif">
+                    Aktif
+                  </option>
+
+                  <option value="Cuti">
+                    Cuti
+                  </option>
+
+                  <option value="Nonaktif">
+                    Nonaktif
+                  </option>
+
+                </select>
+
+                <div class="student-form-helper">
+                  Status menentukan akses mahasiswa terhadap sistem.
+                </div>
+
+              </div>
+
+
+              <!-- JENIS KELAMIN -->
+
+              <div class="student-form-field full">
+
+                <label>
+                  Jenis Kelamin
+                </label>
+
+                <div class="student-gender-group">
+
+                  <div class="student-gender-option">
+
+                    <input
+                      type="radio"
+                      name="gender"
+                      id="genderL"
+                      value="L"
+                    >
+
+                    <label for="genderL">
+                      Laki-laki
+                    </label>
+
+                  </div>
+
+
+                  <div class="student-gender-option">
+
+                    <input
+                      type="radio"
+                      name="gender"
+                      id="genderP"
+                      value="P"
+                    >
+
+                    <label for="genderP">
+                      Perempuan
+                    </label>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- =================================================
+               SECTION 02 — KONTAK
+               ================================================= -->
+
+          <section class="student-form-section">
+
+            <div class="student-form-section-heading">
+
+              <div>
+
+                <div class="student-form-section-title">
+                  02. Informasi Kontak
+                </div>
+
+                <div class="student-form-section-description">
+                  Informasi yang digunakan untuk komunikasi akademik.
+                </div>
+
+              </div>
+
+              <span class="student-form-required">
+                Wajib Lengkap
+              </span>
+
+            </div>
+
+
+            <div class="student-form-grid">
+
+              <!-- EMAIL -->
+
+              <div class="student-form-field">
+
+                <label for="email">
+                  Email Kampus
+                  <span>*</span>
+                </label>
+
+                <input
+                  class="student-form-input"
+                  name="email"
+                  id="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="nama@student.nexora.ac.id"
+                  required
+                >
+
+                <div class="student-form-helper success">
+                  Gunakan alamat email kampus yang valid.
+                </div>
+
+                <div
+                  class="student-form-error"
+                  id="emailError"
+                >
+                  Email kampus wajib diisi dengan format yang valid.
+                </div>
+
+              </div>
+
+
+              <!-- PHONE -->
+
+              <div class="student-form-field">
+
+                <label for="phone">
+                  Nomor HP
+                </label>
+
+                <input
+                  class="student-form-input"
+                  name="phone"
+                  id="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="15"
+                  placeholder="081234567890"
+                >
+
+                <div class="student-form-helper">
+                  Nomor yang dapat digunakan untuk komunikasi akademik.
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- =================================================
+               SECTION 03 — PREVIEW
+               ================================================= -->
+
+          <section class="student-form-section">
+
+            <div class="student-form-section-heading">
+
+              <div>
+
+                <div class="student-form-section-title">
+                  03. Ringkasan Data
+                </div>
+
+                <div class="student-form-section-description">
+                  Periksa data sebelum disimpan.
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="student-preview">
+
+              <div class="student-preview-item">
+
+                <div class="student-preview-label">
+                  NIM
+                </div>
+
+                <div
+                  class="student-preview-value"
+                  id="previewNim"
+                >
+                  —
+                </div>
+
+              </div>
+
+
+              <div class="student-preview-item">
+
+                <div class="student-preview-label">
+                  Nama
+                </div>
+
+                <div
+                  class="student-preview-value"
+                  id="previewName"
+                >
+                  —
+                </div>
+
+              </div>
+
+
+              <div class="student-preview-item">
+
+                <div class="student-preview-label">
+                  Program Studi
+                </div>
+
+                <div
+                  class="student-preview-value"
+                  id="previewProgram"
+                >
+                  —
+                </div>
+
+              </div>
+
+
+              <div class="student-preview-item">
+
+                <div class="student-preview-label">
+                  Semester
+                </div>
+
+                <div
+                  class="student-preview-value"
+                  id="previewSemester"
+                >
+                  —
+                </div>
+
+              </div>
+
+
+              <div class="student-preview-item">
+
+                <div class="student-preview-label">
+                  Reguler
+                </div>
+
+                <div
+                  class="student-preview-value"
+                  id="previewRegular"
+                >
+                  —
+                </div>
+
+              </div>
+
+
+              <div class="student-preview-item">
+
+                <div class="student-preview-label">
+                  Kelas
+                </div>
+
+                <div
+                  class="student-preview-value"
+                  id="previewClass"
+                >
+                  —
+                </div>
+
+              </div>
+
+
+              <div class="student-preview-item">
+
+                <div class="student-preview-label">
+                  Status
+                </div>
+
+                <div
+                  class="student-preview-value"
+                  id="previewStatus"
+                >
+                  Aktif
+                </div>
+
+              </div>
+
+
+              <div class="student-preview-item">
+
+                <div class="student-preview-label">
+                  Email
+                </div>
+
+                <div
+                  class="student-preview-value"
+                  id="previewEmail"
+                >
+                  —
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+
+        <!-- FORM ACTIONS -->
+
+        <div class="student-form-actions">
+
+          <div class="student-form-actions-left">
+            Kolom bertanda <strong>*</strong> wajib diisi.
+          </div>
+
+          <div class="student-form-actions-right">
+
+            <a
+              class="student-form-secondary"
+              href="data-master.html"
+            >
+              Batal
+            </a>
+
+            <button
+              class="student-form-primary"
+              id="submitButton"
+              type="submit"
+            >
+              Simpan Mahasiswa
+            </button>
+
+          </div>
+
+        </div>
+
+      </form>
+
+
+      <!-- =================================================
+           INFORMATION CARDS
+           ================================================= -->
+
+      <div class="student-form-info-grid">
+
+        <article class="student-form-info-card">
+
+          <div class="student-form-info-icon">
+            ✓
+          </div>
+
+          <div>
+
+            <strong>
+              Validasi NIM Otomatis
+            </strong>
+
+            <span>
+              Sistem akan mengecek apakah NIM sudah terdaftar.
+            </span>
+
+          </div>
+
+        </article>
+
+
+        <article class="student-form-info-card">
+
+          <div class="student-form-info-icon">
+            ↔
+          </div>
+
+          <div>
+
+            <strong>
+              Relasi Akademik
+            </strong>
+
+            <span>
+              Semester, reguler, kelas, dan program studi tersimpan sebagai relasi database.
+            </span>
+
+          </div>
+
+        </article>
+
+
+        <article class="student-form-info-card">
+
+          <div class="student-form-info-icon">
+            ✓
+          </div>
+
+          <div>
+
+            <strong>
+              Penyimpanan Otomatis
+            </strong>
+
+            <span>
+              Data tersimpan pada LocalStorage NEXORA LMS V3.
+            </span>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+      NEXORA LMS · Registrasi Mahasiswa
+    </footer>
+
+  </main>
+
+</div>
+
+
+<!-- SUCCESS TOAST -->
+
+<div
+  class="student-toast"
+  id="studentToast"
+>
+
+  <div class="student-toast-icon">
+    ✓
+  </div>
+
+  <div>
+
+    <strong>
+      Data berhasil disimpan
+    </strong>
+
+    <span id="toastMessage">
+      Mahasiswa berhasil ditambahkan ke NEXORA LMS.
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     NEXORA CENTRAL APP
+     HARUS DILoad SEBELUM SCRIPT FORM
+     ===================================================== -->
+
+<script src="../assets/js/app.js"></script>
+  <script src="../assets/js/demo-seed.js"></script><script src="../assets/js/final-seed.js"></script>
+  <script src="../assets/js/final-access.js"></script>
+
+
+<script>
+
+document.addEventListener(
+  "DOMContentLoaded",
+  function(){
+
+    "use strict";
+
+
+    /* ===================================================
+       ELEMENTS
+       =================================================== */
+
+    const form =
+      document.getElementById(
+        "studentForm"
+      );
+
+    const nimInput =
+      document.getElementById(
+        "nim"
+      );
+
+    const nameInput =
+      document.getElementById(
+        "name"
+      );
+
+    const emailInput =
+      document.getElementById(
+        "email"
+      );
+
+    const programInput =
+      document.getElementById(
+        "program"
+      );
+
+    const yearInput =
+      document.getElementById(
+        "year"
+      );
+
+    const semesterInput =
+      document.getElementById(
+        "semester"
+      );
+
+    const regularInput =
+      document.getElementById(
+        "regular"
+      );
+
+    const classInput =
+      document.getElementById(
+        "classCode"
+      );
+
+    const phoneInput =
+      document.getElementById(
+        "phone"
+      );
+
+    const statusInput =
+      document.getElementById(
+        "status"
+      );
+
+    const submitButton =
+      document.getElementById(
+        "submitButton"
+      );
+
+
+    /* ===================================================
+       PREVIEW ELEMENTS
+       =================================================== */
+
+    const previewNim =
+      document.getElementById(
+        "previewNim"
+      );
+
+    const previewName =
+      document.getElementById(
+        "previewName"
+      );
+
+    const previewProgram =
+      document.getElementById(
+        "previewProgram"
+      );
+
+    const previewSemester =
+      document.getElementById(
+        "previewSemester"
+      );
+
+    const previewRegular =
+      document.getElementById(
+        "previewRegular"
+      );
+
+    const previewClass =
+      document.getElementById(
+        "previewClass"
+      );
+
+    const previewStatus =
+      document.getElementById(
+        "previewStatus"
+      );
+
+    const previewEmail =
+      document.getElementById(
+        "previewEmail"
+      );
+
+
+    /* ===================================================
+       TOAST
+       =================================================== */
+
+    const toast =
+      document.getElementById(
+        "studentToast"
+      );
+
+    const toastMessage =
+      document.getElementById(
+        "toastMessage"
+      );
+
+
+    /* ===================================================
+       LOAD MASTER DATA
+       =================================================== */
+
+    function loadMasterData(){
+
+      if(
+        !window.NEXORA
+      ){
+
+        console.error(
+          "NEXORA API tidak ditemukan."
+        );
+
+        return;
+
+      }
+
+
+      /* PROGRAM STUDI */
+
+      programInput.innerHTML = `
+        <option value="">
+          Pilih Program Studi
+        </option>
+      `;
+
+
+      NEXORA
+        .getPrograms()
+        .filter(
+          program =>
+            program.status ===
+            "Aktif"
+        )
+        .forEach(
+          program => {
+
+            const option =
+              document.createElement(
+                "option"
+              );
+
+            option.value =
+              program.id;
+
+            option.textContent =
+              `${program.code} — ${program.name}`;
+
+            programInput.appendChild(
+              option
+            );
+
+          }
+        );
+
+
+      /* SEMESTER */
+
+      semesterInput.innerHTML = `
+        <option value="">
+          Pilih Semester
+        </option>
+      `;
+
+
+      NEXORA
+        .getSemesters()
+        .forEach(
+          semester => {
+
+            const option =
+              document.createElement(
+                "option"
+              );
+
+            option.value =
+              semester.id;
+
+            option.textContent =
+              `${semester.label} — ${semester.academicYear} ${semester.period}`;
+
+            semesterInput.appendChild(
+              option
+            );
+
+          }
+        );
+
+
+      /* REGULER */
+
+      regularInput.innerHTML = `
+        <option value="">
+          Pilih Reguler
+        </option>
+      `;
+
+
+      NEXORA
+        .getRegulars()
+        .filter(
+          regular =>
+            regular.status ===
+            "Aktif"
+        )
+        .forEach(
+          regular => {
+
+            const option =
+              document.createElement(
+                "option"
+              );
+
+            option.value =
+              regular.id;
+
+            option.textContent =
+              `${regular.code} — ${regular.name}`;
+
+            regularInput.appendChild(
+              option
+            );
+
+          }
+        );
+
+    }
+
+
+    /* ===================================================
+       PREVIEW
+       =================================================== */
+
+    function updatePreview(){
+
+      previewNim.textContent =
+        nimInput.value.trim() ||
+        "—";
+
+
+      previewName.textContent =
+        nameInput.value.trim() ||
+        "—";
+
+
+      const program =
+        NEXORA.getProgramById(
+          programInput.value
+        );
+
+
+      previewProgram.textContent =
+        program
+          ? program.name
+          : "—";
+
+
+      const semester =
+        NEXORA.getSemesterById(
+          semesterInput.value
+        );
+
+
+      previewSemester.textContent =
+        semester
+          ? `${semester.label} — ${semester.period}`
+          : "—";
+
+
+      const regular =
+        NEXORA.getRegularById(
+          regularInput.value
+        );
+
+
+      previewRegular.textContent =
+        regular
+          ? regular.name
+          : "—";
+
+
+      previewClass.textContent =
+        classInput.value.trim() ||
+        "—";
+
+
+      previewStatus.textContent =
+        statusInput.value ||
+        "Aktif";
+
+
+      previewEmail.textContent =
+        emailInput.value.trim() ||
+        "—";
+
+    }
+
+
+    /* ===================================================
+       INPUT PREVIEW EVENTS
+       =================================================== */
+
+    [
+      nimInput,
+      nameInput,
+      emailInput,
+      programInput,
+      yearInput,
+      semesterInput,
+      regularInput,
+      classInput,
+      phoneInput,
+      statusInput
+
+    ].forEach(
+      element => {
+
+        element.addEventListener(
+          "input",
+          updatePreview
+        );
+
+        element.addEventListener(
+          "change",
+          updatePreview
+        );
+
+      }
+    );
+
+
+    /* ===================================================
+       PHONE CLEANUP
+       =================================================== */
+
+    phoneInput.addEventListener(
+      "input",
+      function(){
+
+        this.value =
+          this.value.replace(
+            /\D/g,
+            ""
+          );
+
+        updatePreview();
+
+      }
+    );
+
+
+    /* ===================================================
+       NIM CLEANUP
+       =================================================== */
+
+    nimInput.addEventListener(
+      "input",
+      function(){
+
+        this.value =
+          this.value.replace(
+            /\D/g,
+            ""
+          );
+
+        this.classList.remove(
+          "error"
+        );
+
+        updatePreview();
+
+      }
+    );
+
+
+    /* ===================================================
+       ERROR HELPERS
+       =================================================== */
+
+    function clearErrors(){
+
+      document
+        .querySelectorAll(
+          ".student-form-input, .student-form-select"
+        )
+        .forEach(
+          element => {
+
+            element.classList.remove(
+              "error"
+            );
+
+          }
+        );
+
+
+      document
+        .querySelectorAll(
+          ".student-form-error"
+        )
+        .forEach(
+          element => {
+
+            element.classList.remove(
+              "show"
+            );
+
+          }
+        );
+
+    }
+
+
+    function showError(
+      input,
+      errorId,
+      message
+    ){
+
+      input.classList.add(
+        "error"
+      );
+
+
+      const error =
+        document.getElementById(
+          errorId
+        );
+
+
+      if(error){
+
+        error.textContent =
+          message;
+
+        error.classList.add(
+          "show"
+        );
+
+      }
+
+    }
+
+
+    /* ===================================================
+       VALIDATION
+       =================================================== */
+
+    function validate(){
+
+      clearErrors();
+
+
+      let valid =
+        true;
+
+
+      const nim =
+        nimInput.value.trim();
+
+
+      const name =
+        nameInput.value.trim();
+
+
+      const email =
+        emailInput.value.trim();
+
+
+      const year =
+        yearInput.value.trim();
+
+
+      /* NIM */
+
+      if(!nim){
+
+        showError(
+          nimInput,
+          "nimError",
+          "NIM wajib diisi."
+        );
+
+        valid =
+          false;
+
+      }
+      else if(
+        !/^\d+$/.test(
+          nim
+        )
+      ){
+
+        showError(
+          nimInput,
+          "nimError",
+          "NIM hanya boleh berisi angka."
+        );
+
+        valid =
+          false;
+
+      }
+      else if(
+        nim.length < 8 ||
+        nim.length > 12
+      ){
+
+        showError(
+          nimInput,
+          "nimError",
+          "NIM harus terdiri dari 8–12 digit."
+        );
+
+        valid =
+          false;
+
+      }
+
+
+      /* NAME */
+
+      if(!name){
+
+        showError(
+          nameInput,
+          "nameError",
+          "Nama lengkap wajib diisi."
+        );
+
+        valid =
+          false;
+
+      }
+
+
+      /* EMAIL */
+
+      if(!email){
+
+        showError(
+          emailInput,
+          "emailError",
+          "Email kampus wajib diisi."
+        );
+
+        valid =
+          false;
+
+      }
+      else if(
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+          email
+        )
+      ){
+
+        showError(
+          emailInput,
+          "emailError",
+          "Format email tidak valid."
+        );
+
+        valid =
+          false;
+
+      }
+
+
+      /* PROGRAM */
+
+      if(
+        !programInput.value
+      ){
+
+        showError(
+          programInput,
+          "programError",
+          "Program studi wajib dipilih."
+        );
+
+        valid =
+          false;
+
+      }
+
+
+      /* YEAR */
+
+      if(
+        !year ||
+        Number(year) < 2000 ||
+        Number(year) > 2100
+      ){
+
+        showError(
+          yearInput,
+          "yearError",
+          "Tahun angkatan tidak valid."
+        );
+
+        valid =
+          false;
+
+      }
+
+
+      /* SEMESTER */
+
+      if(
+        !semesterInput.value
+      ){
+
+        showError(
+          semesterInput,
+          "semesterError",
+          "Semester wajib dipilih."
+        );
+
+        valid =
+          false;
+
+      }
+
+
+      /* REGULER */
+
+      if(
+        !regularInput.value
+      ){
+
+        showError(
+          regularInput,
+          "regularError",
+          "Reguler wajib dipilih."
+        );
+
+        valid =
+          false;
+
+      }
+
+
+      return valid;
+
+    }
+
+
+    /* ===================================================
+       SUBMIT
+       =================================================== */
+
+    form.addEventListener(
+      "submit",
+      function(event){
+
+        event.preventDefault();
+
+
+        if(
+          !validate()
+        ){
+
+          const firstError =
+            document.querySelector(
+              ".student-form-input.error, .student-form-select.error"
+            );
+
+
+          if(firstError){
+
+            firstError.focus();
+
+          }
+
+
+          return;
+
+        }
+
+
+        /* ===============================================
+           DUPLICATE CHECK
+           =============================================== */
+
+        const students =
+          NEXORA.getStudents();
+
+
+        const nim =
+          nimInput.value.trim();
+
+
+        const email =
+          emailInput.value.trim();
+
+
+        const duplicateNim =
+          students.some(
+            student =>
+              String(
+                student.nim
+              ).trim() ===
+              nim
+          );
+
+
+        if(
+          duplicateNim
+        ){
+
+          showError(
+            nimInput,
+            "nimError",
+            "NIM tersebut sudah terdaftar."
+          );
+
+          nimInput.focus();
+
+          return;
+
+        }
+
+
+        const duplicateEmail =
+          students.some(
+            student =>
+              String(
+                student.email ||
+                ""
+              )
+                .trim()
+                .toLowerCase() ===
+              email.toLowerCase()
+          );
+
+
+        if(
+          duplicateEmail
+        ){
+
+          showError(
+            emailInput,
+            "emailError",
+            "Email tersebut sudah terdaftar."
+          );
+
+          emailInput.focus();
+
+          return;
+
+        }
+
+
+        /* ===============================================
+           GENDER
+           =============================================== */
+
+        const genderElement =
+          document.querySelector(
+            'input[name="gender"]:checked'
+          );
+
+
+        const gender =
+          genderElement
+            ? genderElement.value
+            : "";
+
+
+        /* ===============================================
+           SAVE
+           =============================================== */
+
+        const newStudent =
+          NEXORA.addRecord(
+            "students",
+            {
+
+              nim,
+
+              name:
+                nameInput.value.trim(),
+
+              email,
+
+              programId:
+                programInput.value,
+
+              year:
+                yearInput.value.trim(),
+
+              semesterId:
+                semesterInput.value,
+
+              regularId:
+                regularInput.value,
+
+              classCode:
+                classInput.value.trim(),
+
+              gender,
+
+              phone:
+                phoneInput.value.trim(),
+
+              status:
+                statusInput.value ||
+                "Aktif"
+
+            }
+          );
+
+
+        if(
+          !newStudent
+        ){
+
+          alert(
+            "Data mahasiswa gagal disimpan."
+          );
+
+          return;
+
+        }
+
+
+        /* ===============================================
+           SUCCESS
+           =============================================== */
+
+        submitButton.disabled =
+          true;
+
+
+        submitButton.textContent =
+          "Tersimpan ✓";
+
+
+        toastMessage.textContent =
+          `${newStudent.name} berhasil ditambahkan ke NEXORA LMS.`;
+
+
+        toast.classList.add(
+          "show"
+        );
+
+
+        setTimeout(
+          function(){
+
+            window.location.href =
+              "data-master.html";
+
+          },
+          1000
+        );
+
+      }
+    );
+
+
+    /* ===================================================
+       INITIALIZE
+       =================================================== */
+
+    loadMasterData();
+
+    updatePreview();
+
+  }
+
+);
+
+</script>
+
+
+</body>
+</html>

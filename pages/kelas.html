@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelas Perkuliahan — NEXORA LMS</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .class-page{--primary:#4f46e5;--primary-soft:#eeecff;--text:#172033;--muted:#667085;--border:#e5e7ef;--success:#087f5b;--danger:#c62828;color:var(--text)}
+    .class-page .page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}
+    .class-page .page-heading h1{margin:0 0 6px;font-size:28px;line-height:1.2;letter-spacing:-.025em}
+    .class-page .page-heading p{margin:0;color:var(--muted);font-size:13px}
+    .class-page .eyebrow{font-size:11px;font-weight:800;letter-spacing:.08em;color:#667085;margin-bottom:7px}
+    .class-page button,.class-page input,.class-page select{font:inherit}
+    .class-page button{cursor:pointer}
+    .class-primary,.class-secondary,.class-icon-btn{border-radius:9px;min-height:40px;padding:0 14px;font-weight:750;border:1px solid var(--border);background:#fff;color:#344054}
+    .class-primary{background:#4f46e5!important;color:#fff!important;border-color:#4f46e5!important;box-shadow:0 5px 14px #4f46e52b}
+    .class-primary:hover{background:#4338ca!important}
+    .class-secondary:hover,.class-icon-btn:hover{background:#f8f9ff}
+    .class-icon-btn{min-height:34px;width:36px;padding:0}
+    .class-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+    .class-stat,.class-panel,.class-card{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 5px 18px #10182808}
+    .class-stat{padding:18px;min-height:108px}
+    .class-stat-label{font-size:11px;font-weight:800;letter-spacing:.045em;color:#667085;text-transform:uppercase}
+    .class-stat-value{font-size:28px;font-weight:850;letter-spacing:-.04em;margin:8px 0 3px}
+    .class-stat small{font-size:11px;color:#98a2b3}
+    .class-panel{padding:16px;margin-bottom:16px}
+    .class-toolbar{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(2,minmax(150px,1fr)) auto;gap:9px;margin-bottom:14px}
+    .class-control{width:100%;min-height:42px;border:1px solid #dfe3ed;border-radius:9px;padding:0 12px;background:#fff;color:#344054;outline:none}
+    .class-control:focus{border-color:#818cf8;box-shadow:0 0 0 3px #4f46e51a}
+    .class-table-wrap{width:100%;overflow-x:auto;border:1px solid #e9edf5;border-radius:12px}
+    .class-table{width:100%;min-width:850px;border-collapse:collapse;font-size:12px}
+    .class-table th{background:#f8f9fc;color:#667085;font-size:10px;letter-spacing:.05em;text-align:left;padding:13px 14px;white-space:nowrap}
+    .class-table td{padding:13px 14px;border-top:1px solid #edf0f5;vertical-align:middle}
+    .class-table tbody tr:hover{background:#fbfbff}
+    .class-code{display:inline-block;background:#eeecff;color:#4f46e5;font-weight:850;border-radius:7px;padding:6px 8px;white-space:nowrap}
+    .class-main-name{font-weight:800;color:#172033}
+    .class-muted{color:#98a2b3;font-size:11px;margin-top:4px}
+    .class-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;white-space:nowrap}
+    .class-pill.active{background:#ecfdf3;color:#087f5b}.class-pill.inactive{background:#fff1f2;color:#be123c}
+    .class-actions{display:flex;gap:6px}
+    .class-empty{text-align:center;color:#98a2b3;padding:34px!important}
+    .class-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;color:#667085;font-size:11px}
+    .class-notice{background:#f5f3ff;border:1px solid #e4ddff;color:#5b50b8;padding:13px 15px;border-radius:12px;font-size:12px;line-height:1.6}
+    .class-modal{position:fixed;inset:0;z-index:9999;background:#10182880;display:none;align-items:center;justify-content:center;padding:18px}
+    .class-modal.show{display:flex}
+    .class-dialog{width:min(720px,100%);max-height:92vh;overflow:auto;background:#fff;border:1px solid #e7e9f2;border-radius:18px;box-shadow:0 24px 70px #10182840}
+    .class-modal-head,.class-modal-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px}
+    .class-modal-head{border-bottom:1px solid #edf0f5}.class-modal-head h2{margin:0;font-size:19px}.class-modal-head p{margin:5px 0 0;color:#667085;font-size:12px}
+    .class-modal-body{padding:20px 22px}.class-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .class-form-group label{display:block;font-size:12px;font-weight:800;color:#344054;margin-bottom:7px}.class-form-group label span{color:#e11d48}
+    .class-form-group .class-control{min-height:42px}.class-form-help{font-size:10px;color:#98a2b3;margin-top:5px}
+    .class-modal-foot{border-top:1px solid #edf0f5;justify-content:flex-end;background:#fcfcfe;border-radius:0 0 18px 18px}
+    .class-toast{position:fixed;right:22px;bottom:22px;z-index:10000;max-width:min(420px,calc(100vw - 32px));padding:13px 16px;border-radius:12px;background:#172033;color:white;box-shadow:0 12px 30px #10182830;font-size:13px;display:none}
+    .class-toast.show{display:block}
+    @media(max-width:1000px){.class-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.class-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){.class-page .page-heading{align-items:flex-start;flex-direction:column}.class-page .page-heading h1{font-size:24px}.class-stats{gap:9px}.class-stat{padding:14px;min-height:98px}.class-stat-value{font-size:24px}.class-toolbar{grid-template-columns:1fr}.class-form-grid{grid-template-columns:1fr}.class-modal-head,.class-modal-foot{padding:15px}.class-modal-body{padding:16px}}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">N</div>
+      <div class="brand-text"><strong>NEXORA LMS</strong><span>Higher Ed Administration</span></div>
+    </div>
+    <nav class="nav" aria-label="Navigasi utama">
+<p class="nav-label">OVERVIEW</p><a class="nav-item" href="../index.html">Dashboard</a>
+<p class="nav-label">ACADEMIC</p><a class="nav-item" href="master-mata-kuliah.html">Mata Kuliah</a><a class="nav-item active" href="kelas.html" aria-current="page">Kelas Perkuliahan</a><a class="nav-item" href="module.html?module=materials">Materi Pembelajaran</a><a class="nav-item" href="module.html?module=schedules">Jadwal Kuliah</a>
+<p class="nav-label">PEOPLE</p><a class="nav-item" href="data-master.html">Mahasiswa</a><a class="nav-item" href="dosen.html">Dosen</a>
+<p class="nav-label">ASSESSMENT</p><a class="nav-item" href="module.html?module=assignments">Tugas</a><a class="nav-item" href="module.html?module=submissions">Pengumpulan</a><a class="nav-item" href="module.html?module=exams">Ujian</a><a class="nav-item" href="module.html?module=grades">Nilai</a>
+<p class="nav-label">REPORTS</p><a class="nav-item" href="report.html">Laporan Akademik</a>
+<p class="nav-label">SYSTEM</p><a class="nav-item" href="module.html?module=announcements">Pengumuman</a><a class="nav-item" href="module.html?module=settings">Pengaturan</a><p class="nav-label">ACCOUNT</p><a class="nav-item" href="../login.html">Keluar</a>
+</nav>
+    <div class="sidebar-footer">NEXORA LMS</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">☰</button>
+      <input class="search" id="globalSearch" type="search" placeholder="Cari data akademik..." aria-label="Cari data akademik">
+      <div class="topbar-actions"><div class="semester">● Semester Ganjil 2026/2027</div><div class="avatar">AD</div></div>
+    </header>
+
+    <section class="content class-page">
+      <div class="page-heading">
+        <div><div class="eyebrow">ACADEMIC MANAGEMENT / CLASS MANAGEMENT</div><h1>Kelas Perkuliahan</h1><p>Kelola kelas, mata kuliah, dosen pengampu, semester, dan kapasitas peserta.</p></div>
+        <button class="class-primary" id="addClassBtn" type="button">＋ Tambah Kelas</button>
+      </div>
+
+      <div class="class-stats">
+        <article class="class-stat"><div class="class-stat-label">Total Kelas</div><div class="class-stat-value" id="totalClasses">0</div><small>Seluruh kelas terdaftar</small></article>
+        <article class="class-stat"><div class="class-stat-label">Kelas Aktif</div><div class="class-stat-value" id="activeClasses">0</div><small>Kelas yang sedang digunakan</small></article>
+        <article class="class-stat"><div class="class-stat-label">Total Kapasitas</div><div class="class-stat-value" id="totalCapacity">0</div><small>Slot peserta seluruh kelas</small></article>
+        <article class="class-stat"><div class="class-stat-label">Mata Kuliah Terhubung</div><div class="class-stat-value" id="linkedCourses">0</div><small>Mata kuliah yang dipakai kelas</small></article>
+      </div>
+
+      <div class="class-panel">
+        <div class="class-toolbar">
+          <input class="class-control" id="searchClass" type="search" placeholder="Cari kode kelas, mata kuliah, dosen...">
+          <select class="class-control" id="filterSemester"><option value="">Semua semester</option></select>
+          <select class="class-control" id="filterStatus"><option value="">Semua status</option><option>Aktif</option><option>Nonaktif</option></select>
+          <button class="class-secondary" id="exportClassesBtn" type="button">↓ Ekspor CSV</button>
+        </div>
+        <div class="class-table-wrap">
+          <table class="class-table">
+            <thead><tr><th>KODE KELAS</th><th>MATA KULIAH</th><th>SEMESTER</th><th>DOSEN PENGAMPU</th><th>REGULER</th><th>KAPASITAS</th><th>STATUS</th><th>AKSI</th></tr></thead>
+            <tbody id="classTableBody"></tbody>
+          </table>
+        </div>
+        <div class="class-foot"><span id="classCountLabel">Menampilkan 0 kelas</span><span>Data disimpan di database utama NEXORA LMS</span></div>
+      </div>
+      <div class="class-notice">ⓘ <strong>Data terintegrasi.</strong> Form kelas menggunakan koleksi mata kuliah, dosen, semester, reguler, dan kelas dari <code>NEXORA</code>. Pastikan mata kuliah dan dosen sudah tersedia di menu master sebelum menambahkan kelas.</div>
+    </section>
+  </main>
+</div>
+
+<div class="class-modal" id="classModal" role="dialog" aria-modal="true" aria-labelledby="classModalTitle">
+  <div class="class-dialog">
+    <div class="class-modal-head"><div><h2 id="classModalTitle">Tambah Kelas</h2><p>Lengkapi informasi kelas perkuliahan.</p></div><button type="button" class="class-icon-btn" id="closeClassModal" aria-label="Tutup">×</button></div>
+    <form id="classForm">
+      <div class="class-modal-body">
+        <div class="class-form-grid">
+          <div class="class-form-group"><label for="classCode">Kode Kelas <span>*</span></label><input class="class-control" id="classCode" required maxlength="30" placeholder="Contoh: TI-204-A"><div class="class-form-help">Kode kelas harus unik.</div></div>
+          <div class="class-form-group"><label for="className">Nama Kelas <span>*</span></label><input class="class-control" id="className" required maxlength="100" placeholder="Contoh: Pemrograman Web II - A"></div>
+          <div class="class-form-group"><label for="courseId">Mata Kuliah <span>*</span></label><select class="class-control" id="courseId" required></select></div>
+          <div class="class-form-group"><label for="semesterId">Semester <span>*</span></label><select class="class-control" id="semesterId" required></select></div>
+          <div class="class-form-group"><label for="lecturerId">Dosen Pengampu <span>*</span></label><select class="class-control" id="lecturerId" required></select></div>
+          <div class="class-form-group"><label for="regularId">Kelas Reguler <span>*</span></label><select class="class-control" id="regularId" required></select></div>
+          <div class="class-form-group"><label for="capacity">Kapasitas Peserta <span>*</span></label><input class="class-control" id="capacity" type="number" min="1" max="500" value="40" required></div>
+          <div class="class-form-group"><label for="classStatus">Status</label><select class="class-control" id="classStatus"><option>Aktif</option><option>Nonaktif</option></select></div>
+        </div>
+      </div>
+      <div class="class-modal-foot"><button class="class-secondary" type="button" id="cancelClassModal">Batal</button><button class="class-primary" type="submit" id="saveClassBtn">Simpan Kelas</button></div>
+    </form>
+  </div>
+</div>
+<div class="class-toast" id="classToast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/app.js"></script>
+  <script src="../assets/js/demo-seed.js"></script><script src="../assets/js/final-seed.js"></script>
+  <script src="../assets/js/final-access.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const requiredApi = ["getCollection", "setCollection"];
+  if (!window.NEXORA || requiredApi.some(key => typeof NEXORA[key] !== "function")) {
+    $("classTableBody").innerHTML = '<tr><td colspan="8" class="class-empty">Database NEXORA belum tersedia. Periksa path ../assets/js/app.js.</td></tr>';
+    return;
+  }
+
+  let editingId = null;
+  const get = key => NEXORA.getCollection(key) || [];
+  const set = (key, value) => NEXORA.setCollection(key, value);
+  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[ch]));
+  const courseLabel = course => `${course.code || course.kode || "MK"} — ${course.name || course.nama || "Mata Kuliah"}`;
+  const semesterLabel = semester => semester.label || `Semester ${semester.semester || ""}`;
+  const lecturerLabel = lecturer => lecturer.name || lecturer.nama || lecturer.fullName || "Dosen";
+  const regularLabel = regular => regular.name || regular.label || regular.code || "Reguler";
+  const courseSelect = $("courseId"), semesterSelect = $("semesterId"), lecturerSelect = $("lecturerId"), regularSelect = $("regularId");
+  const modal = $("classModal"), form = $("classForm");
+
+  function fillSelect(select, items, placeholder, labelFn, valueKey = "id") {
+    select.innerHTML = `<option value="">${escapeHTML(placeholder)}</option>` + items.map(item => `<option value="${escapeHTML(item[valueKey])}">${escapeHTML(labelFn(item))}</option>`).join("");
+  }
+  function loadOptions() {
+    const courses = get("courses"), semesters = get("semesters"), lecturers = get("lecturers"), regulars = get("regulars");
+    fillSelect(courseSelect, courses, "Pilih mata kuliah", courseLabel);
+    fillSelect(semesterSelect, semesters, "Pilih semester", semesterLabel);
+    fillSelect(lecturerSelect, lecturers, "Pilih dosen", lecturerLabel);
+    fillSelect(regularSelect, regulars, "Pilih kelas reguler", regularLabel);
+    $("filterSemester").innerHTML = '<option value="">Semua semester</option>' + semesters.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(semesterLabel(item))}</option>`).join("");
+  }
+  function lookup(items, id) { return items.find(item => String(item.id) === String(id)); }
+  function showToast(message) { const toast = $("classToast"); toast.textContent = message; toast.classList.add("show"); window.setTimeout(() => toast.classList.remove("show"), 2600); }
+  function closeModal() { modal.classList.remove("show"); form.reset(); editingId = null; }
+  function openModal(id = null) {
+    loadOptions();
+    form.reset();
+    editingId = id;
+    const item = id ? get("classes").find(row => row.id === id) : null;
+    $("classModalTitle").textContent = item ? "Edit Kelas Perkuliahan" : "Tambah Kelas";
+    $("saveClassBtn").textContent = item ? "Simpan Perubahan" : "Simpan Kelas";
+    if (item) {
+      $("classCode").value = item.code || item.classCode || "";
+      $("className").value = item.name || item.className || "";
+      courseSelect.value = item.courseId || "";
+      semesterSelect.value = item.semesterId || "";
+      lecturerSelect.value = item.lecturerId || "";
+      regularSelect.value = item.regularId || "";
+      $("capacity").value = item.capacity ?? 40;
+      $("classStatus").value = item.status || "Aktif";
+    } else {
+      $("capacity").value = 40;
+      $("classStatus").value = "Aktif";
+    }
+    modal.classList.add("show");
+    $("classCode").focus();
+  }
+  function render() {
+    const classes = get("classes"), courses = get("courses"), semesters = get("semesters"), lecturers = get("lecturers"), regulars = get("regulars");
+    const search = $("searchClass").value.trim().toLowerCase(), semesterFilter = $("filterSemester").value, statusFilter = $("filterStatus").value;
+    const visible = classes.filter(item => {
+      const course = lookup(courses, item.courseId), lecturer = lookup(lecturers, item.lecturerId), semester = lookup(semesters, item.semesterId), regular = lookup(regulars, item.regularId);
+      const haystack = [item.code,item.classCode,item.name,item.className,course?.code,course?.name,lecturer?.name,semester?.label,regular?.name].join(" ").toLowerCase();
+      return (!search || haystack.includes(search)) && (!semesterFilter || item.semesterId === semesterFilter) && (!statusFilter || (item.status || "Aktif") === statusFilter);
+    });
+    $("totalClasses").textContent = classes.length.toLocaleString("id-ID");
+    $("activeClasses").textContent = classes.filter(item => (item.status || "Aktif") === "Aktif").length.toLocaleString("id-ID");
+    $("totalCapacity").textContent = classes.reduce((sum,item) => sum + (Number(item.capacity) || 0),0).toLocaleString("id-ID");
+    $("linkedCourses").textContent = new Set(classes.map(item => item.courseId).filter(Boolean)).size.toLocaleString("id-ID");
+    $("classCountLabel").textContent = `Menampilkan ${visible.length} dari ${classes.length} kelas`;
+    if (!visible.length) {
+      $("classTableBody").innerHTML = `<tr><td colspan="8" class="class-empty">${classes.length ? "Tidak ada kelas yang sesuai dengan pencarian/filter." : "Belum ada kelas. Klik “Tambah Kelas” untuk mulai membuat kelas perkuliahan."}</td></tr>`;
+      return;
+    }
+    $("classTableBody").innerHTML = visible.map(item => {
+      const course = lookup(courses,item.courseId), semester = lookup(semesters,item.semesterId), lecturer = lookup(lecturers,item.lecturerId), regular = lookup(regulars,item.regularId);
+      const active = (item.status || "Aktif") === "Aktif";
+      return `<tr>
+        <td><span class="class-code">${escapeHTML(item.code || item.classCode || "—")}</span></td>
+        <td><div class="class-main-name">${escapeHTML(course ? course.name || course.nama : item.name || item.className || "Mata Kuliah belum dipilih")}</div><div class="class-muted">${escapeHTML(course ? course.code || course.kode || "" : item.courseId || "")}</div></td>
+        <td>${escapeHTML(semester ? semesterLabel(semester) : "Belum ditentukan")}</td>
+        <td>${escapeHTML(lecturer ? lecturerLabel(lecturer) : "Belum ditentukan")}</td>
+        <td>${escapeHTML(regular ? regularLabel(regular) : "Belum ditentukan")}</td>
+        <td><strong>${Number(item.capacity) || 0}</strong> peserta</td>
+        <td><span class="class-pill ${active ? "active" : "inactive"}">● ${active ? "Aktif" : "Nonaktif"}</span></td>
+        <td><div class="class-actions"><button class="class-icon-btn" type="button" data-edit="${escapeHTML(item.id)}" aria-label="Edit kelas">✎</button><button class="class-icon-btn" type="button" data-delete="${escapeHTML(item.id)}" aria-label="Hapus kelas">⌫</button></div></td>
+      </tr>`;
+    }).join("");
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const classes = get("classes");
+    const code = $("classCode").value.trim();
+    const duplicate = classes.some(item => String(item.code || item.classCode || "").toLowerCase() === code.toLowerCase() && item.id !== editingId);
+    if (duplicate) { $("classCode").setCustomValidity("Kode kelas sudah digunakan."); $("classCode").reportValidity(); $("classCode").setCustomValidity(""); return; }
+    const course = lookup(get("courses"), courseSelect.value);
+    const record = {
+      id: editingId || (typeof NEXORA.generateId === "function" ? NEXORA.generateId("kelas") : `kelas_${Date.now()}`),
+      code, name: $("className").value.trim(),
+      courseId: courseSelect.value, courseName: course?.name || "",
+      semesterId: semesterSelect.value, lecturerId: lecturerSelect.value, regularId: regularSelect.value,
+      capacity: Number($("capacity").value), status: $("classStatus").value,
+      updatedAt: new Date().toISOString()
+    };
+    const wasEditing = Boolean(editingId);
+    const next = wasEditing ? classes.map(item => item.id === editingId ? {...item,...record} : item) : [...classes,{...record,createdAt:new Date().toISOString()}];
+    try { set("classes", next); closeModal(); render(); showToast(wasEditing ? "Perubahan kelas berhasil disimpan." : "Kelas berhasil ditambahkan."); }
+    catch (error) { console.error(error); showToast("Gagal menyimpan kelas. Periksa penyimpanan browser."); }
+  });
+  $("addClassBtn").addEventListener("click", () => openModal());
+  $("closeClassModal").addEventListener("click", closeModal);
+  $("cancelClassModal").addEventListener("click", closeModal);
+  modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && modal.classList.contains("show")) closeModal(); });
+  $("classTableBody").addEventListener("click", event => {
+    const edit = event.target.closest("[data-edit]"), del = event.target.closest("[data-delete]");
+    if (edit) openModal(edit.dataset.edit);
+    if (del) {
+      const id = del.dataset.delete, item = get("classes").find(row => row.id === id);
+      if (!item || !confirm(`Hapus kelas "${item.code || item.classCode || item.name}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+      set("classes", get("classes").filter(row => row.id !== id));
+      render(); showToast("Kelas berhasil dihapus.");
+    }
+  });
+  ["searchClass","filterSemester","filterStatus"].forEach(id => $(id).addEventListener(id === "searchClass" ? "input" : "change", render));
+  $("globalSearch").addEventListener("input", () => { $("searchClass").value = $("globalSearch").value; render(); });
+  $("exportClassesBtn").addEventListener("click", () => {
+    const classes = get("classes"), courses = get("courses"), semesters = get("semesters"), lecturers = get("lecturers"), regulars = get("regulars");
+    const rows = [["Kode Kelas","Nama Kelas","Mata Kuliah","Semester","Dosen","Reguler","Kapasitas","Status"], ...classes.map(item => [
+      item.code || item.classCode || "", item.name || item.className || "", lookup(courses,item.courseId)?.name || "", semesterLabel(lookup(semesters,item.semesterId) || {}), lecturerLabel(lookup(lecturers,item.lecturerId) || {}), regularLabel(lookup(regulars,item.regularId) || {}), item.capacity || 0, item.status || "Aktif"
+    ])];
+    const csv = rows.map(row => row.map(value => `"${String(value ?? "").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+    const blob = new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob), link = document.createElement("a");
+    link.href = url; link.download = `nexora-kelas-${new Date().toISOString().slice(0,10)}.csv`; link.click(); URL.revokeObjectURL(url);
+  });
+  const toggle = $("menuToggle"), sidebar = $("sidebar");
+  if (toggle && sidebar) toggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+  loadOptions();
+  render();
+});
+</script>
+</body>
+</html>

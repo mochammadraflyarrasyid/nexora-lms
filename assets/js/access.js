@@ -1,0 +1,39 @@
+/* NEXORA role-aware navigation and prototype permissions. This is UI-level access control, not server security. */
+(function(){
+'use strict';
+const parse=()=>{try{return JSON.parse(localStorage.getItem('nexora_login_session')||'null')}catch(e){return null}};
+const session=parse(); const role=String(session?.role||'admin').toLowerCase();
+const admin=role==='admin'||role==='administrator'; const lecturer=role==='dosen'||role==='lecturer'; const student=role==='mahasiswa'||role==='student';
+const path=location.pathname; const isPages=/\/pages\//.test(path); const moduleKey=new URLSearchParams(location.search).get('module')||'';
+if(!session){location.replace(isPages?'../login.html':'login.html');return;}
+const href=(file)=>isPages?file:('pages/'+file);
+const dash=isPages?'../index.html':'index.html';
+const nav={
+ admin:[['OVERVIEW','Dashboard',dash],['ACADEMIC','Mata Kuliah',href('master-mata-kuliah.html')],['','Kelas Perkuliahan',href('kelas.html')],['','Materi Pembelajaran',href('module.html?module=materials')],['','Jadwal Kuliah',href('module.html?module=schedules')],['PEOPLE','Mahasiswa',href('data-master.html')],['','Dosen',href('dosen.html')],['ASSESSMENT','Tugas',href('module.html?module=assignments')],['','Pengumpulan',href('module.html?module=submissions')],['','Ujian',href('module.html?module=exams')],['','Nilai',href('module.html?module=grades')],['REPORTS','Laporan Akademik',href('report.html')],['SYSTEM','Pengumuman',href('module.html?module=announcements')],['','Pengaturan',href('module.html?module=settings')],['ACCOUNT','Keluar', (isPages?'../login.html':'login.html')+'?logout=1']],
+ dosen:[['OVERVIEW','Dashboard',dash],['ACADEMIC','Mata Kuliah',href('master-mata-kuliah.html')],['','Kelas Perkuliahan',href('kelas.html')],['','Materi Pembelajaran',href('module.html?module=materials')],['','Jadwal Kuliah',href('module.html?module=schedules')],['ASSESSMENT','Tugas',href('module.html?module=assignments')],['','Pengumpulan',href('module.html?module=submissions')],['','Ujian',href('module.html?module=exams')],['','Nilai',href('module.html?module=grades')],['SYSTEM','Pengumuman',href('module.html?module=announcements')],['ACCOUNT','Keluar',(isPages?'../login.html':'login.html')+'?logout=1']],
+ mahasiswa:[['OVERVIEW','Dashboard',dash],['ACADEMIC','Mata Kuliah',href('master-mata-kuliah.html')],['','Kelas Perkuliahan',href('kelas.html')],['','Materi Pembelajaran',href('module.html?module=materials')],['','Jadwal Kuliah',href('module.html?module=schedules')],['ASSESSMENT','Tugas',href('module.html?module=assignments')],['','Pengumpulan',href('module.html?module=submissions')],['','Ujian',href('module.html?module=exams')],['','Nilai',href('module.html?module=grades')],['SYSTEM','Pengumuman',href('module.html?module=announcements')],['ACCOUNT','Keluar',(isPages?'../login.html':'login.html')+'?logout=1']]
+};
+const normRole=admin?'admin':lecturer?'dosen':student?'mahasiswa':'admin';
+function renderNav(){const sidebar=document.querySelector('.sidebar');const navEl=sidebar?.querySelector('nav.nav');if(!navEl)return;const items=nav[normRole]||nav.admin;navEl.innerHTML=items.map(([group,label,url])=>(group?`<p class="nav-label">${group}</p>`:'')+`<a class="nav-item" href="${url}">${label}</a>`).join('');const current=location.pathname+location.search;navEl.querySelectorAll('a').forEach(a=>{try{const u=new URL(a.href);if((u.pathname+u.search)===(location.pathname+location.search)|| (labelKey(a.textContent)==='Dashboard'&&location.pathname.endsWith('/index.html')))a.classList.add('active');}catch(e){}});}
+function labelKey(s){return String(s||'').trim();}
+function modulePermission(){if(admin)return 'write';if(lecturer)return ['materials','schedules','assignments','submissions','exams','grades','announcements'].includes(moduleKey)?'write':'read';if(student)return moduleKey==='submissions'?'create':'read';return 'read';}
+function isMasterPage(){return /data-master\.html|dosen\.html|master-mata-kuliah\.html|kelas\.html|form\.html/.test(path);}
+function blockMutation(e){if(admin)return;if(path.endsWith('/module.html'))return;const permission=modulePermission();const target=e.target.closest('button,[role="button"],input[type="submit"]');if(!target)return;const text=((target.innerText||target.value||'')+' '+(target.title||'')+' '+(target.getAttribute('aria-label')||'')).toLowerCase();const destructive=target.hasAttribute('data-edit')||target.hasAttribute('data-delete')||/edit|hapus|delete|simpan perubahan|save changes/.test(text);
+ if(isMasterPage()){if(target.matches('[data-edit],[data-delete]')||/tambah|simpan|hapus|edit|delete|add|save/i.test(text)){e.preventDefault();e.stopImmediatePropagation();return;}}
+ if(permission==='read' && (/tambah|simpan|hapus|edit|delete|add|save|submit/i.test(text)||target.hasAttribute('data-edit')||target.hasAttribute('data-delete'))){e.preventDefault();e.stopImmediatePropagation();return;}
+ if(permission==='create' && destructive){e.preventDefault();e.stopImmediatePropagation();return;}
+}
+function applyPermissions(){document.body.dataset.role=normRole;renderNav();if(!admin){const master=isMasterPage();const permission=modulePermission();if(master){document.querySelectorAll('button').forEach(b=>{const t=((b.innerText||'')+' '+(b.title||'')+' '+(b.getAttribute('aria-label')||'')).toLowerCase();if(/tambah|simpan|hapus|edit|delete|add|save/.test(t)||b.hasAttribute('data-edit')||b.hasAttribute('data-delete'))b.style.display='none';});document.querySelectorAll('form').forEach(f=>{if(/classForm|courseForm|studentForm|lecturerForm|editStudentForm/i.test(f.id))f.style.display='none';});}
+ if(path.endsWith('/module.html')){/* module-specific ownership and permissions are enforced by modules.js */}
+ if(student && /report\.html|dosen\.html|data-master\.html|form\.html|module\.html\?module=settings/.test(path)){location.replace(dash);return;}
+ }
+ const avatar=document.querySelector('.topbar .avatar');if(avatar){avatar.textContent=admin?'AD':lecturer?'DS':'MH';avatar.title=session?.name||'Pengguna';}
+ const topbar=document.querySelector('.topbar .topbar-actions');if(topbar&&session?.name&&!topbar.querySelector('.role-name')){const span=document.createElement('span');span.className='role-name';span.textContent=session.name;span.style.cssText='font-size:12px;color:#68758e;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';topbar.insertBefore(span,avatar||null);}
+ if(path.endsWith('/index.html')||path==='/'||!isPages){const h=document.querySelector('.page-heading h1');const p=document.querySelector('.page-heading p:not(.eyebrow)');if(h&&!admin)h.textContent=lecturer?'Selamat datang, Dosen':'Selamat datang, Mahasiswa';if(p&&!admin)p.textContent=lecturer?'Kelola aktivitas pembelajaran dan evaluasi kelas yang Anda ampu.':'Lihat materi, jadwal, tugas, ujian, dan perkembangan nilai Anda.';document.querySelectorAll('button').forEach(b=>{if(/unduh rekap|download report/i.test(b.innerText||''))b.style.display=admin?'':'none';});}
+ 
+}
+document.addEventListener('click',blockMutation,true);document.addEventListener('submit',function(e){if(admin)return;const perm=modulePermission();if(isMasterPage()||(!path.endsWith('/module.html')&&(perm==='read'||(perm==='create'&&moduleKey!=='submissions')))){ e.preventDefault();e.stopImmediatePropagation();}},true);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyPermissions);else applyPermissions();
+const obs=new MutationObserver(()=>{if(!admin){const perm=modulePermission();if(isMasterPage())document.querySelectorAll('button').forEach(b=>{const t=((b.innerText||'')+' '+(b.title||'')+' '+(b.getAttribute('aria-label')||'')).toLowerCase();if(/tambah|simpan|hapus|edit|delete|add|save/.test(t)||b.hasAttribute('data-edit')||b.hasAttribute('data-delete'))b.style.display='none';});}});
+if(document.documentElement)obs.observe(document.documentElement,{childList:true,subtree:true});
+})();

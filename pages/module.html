@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Akademik — NEXORA LMS</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.module-layout{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,1.6fr) !important;gap:20px;align-items:start;width:100%;max-width:none;box-sizing:border-box}
+.module-panel{width:100%;max-width:none;min-width:0;box-sizing:border-box;overflow:hidden;background:#fff;border:1px solid #e5e9f2;border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(22,34,60,.04)}
+.module-panel h2{font-size:16px;margin:0 0 14px;color:#182338}.module-form{display:grid;gap:12px}.module-field{display:grid;gap:6px}.module-field label{font-size:12px;font-weight:700;color:#4c5870}.module-field input,.module-field select,.module-field textarea{width:100%;box-sizing:border-box;border:1px solid #d9dfeb;border-radius:9px;padding:10px 11px;font:inherit;color:#26334a;background:#fff}.module-field textarea{min-height:84px;resize:vertical}.module-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.module-btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}.module-btn.primary{background:#5146e5;color:#fff}.module-btn.secondary{background:#f1f3f9;color:#344054}.module-table-wrap{display:block;overflow:auto;width:100%;max-width:100%;-webkit-overflow-scrolling:touch}.module-table{width:100%;border-collapse:collapse;min-width:720px;table-layout:auto}.module-table th,.module-table td{padding:12px 10px;text-align:left;border-bottom:1px solid #edf0f6;font-size:12px;vertical-align:top}.module-table th{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#6b7790;background:#f8f9fc}.module-table td{color:#344054}.module-empty{text-align:center;padding:28px;color:#8994aa}.module-search{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9dfeb;border-radius:9px;margin-bottom:12px}.module-note{font-size:12px;color:#7b879d;line-height:1.5;margin-top:12px}.module-row-actions{display:flex;gap:6px}.module-row-actions button{white-space:nowrap;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;border:1px solid #dfe4ef;border-radius:7px;background:#fff;padding:6px 8px;cursor:pointer;color:#3c4a63}.module-badge{display:inline-block;background:#edfdf4;color:#07834f;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:700}
+@keyframes nexoraFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.module-panel{animation:nexoraFadeUp .32s ease both}.module-btn,.module-row-actions button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}.module-btn:hover,.module-row-actions button:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(49,46,129,.12)}.module-panel .module-table tr{transition:background .18s ease}.module-panel .module-table tbody tr:hover{background:#f8f9ff}.module-field input:focus,.module-field select:focus,.module-field textarea:focus,.module-search:focus{outline:3px solid rgba(81,70,229,.12);border-color:#8178f0}@media(max-width:1120px){.module-layout{grid-template-columns:minmax(0,1fr) !important}.module-table{min-width:680px}.module-panel{padding:18px}}@media(max-width:980px){.module-layout{grid-template-columns:1fr}.module-panel{padding:15px}.content{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<div class="brand"><div class="brand-mark">N</div><div><strong>NEXORA LMS</strong><span>Higher Ed Administration</span></div></div>
+<nav class="nav" aria-label="Navigasi utama">
+<p class="nav-label">OVERVIEW</p><a class="nav-item" href="../index.html">Dashboard</a>
+<p class="nav-label">ACADEMIC</p><a class="nav-item" href="master-mata-kuliah.html">Mata Kuliah</a><a class="nav-item" href="kelas.html">Kelas Perkuliahan</a><a class="nav-item" href="module.html?module=materials">Materi Pembelajaran</a><a class="nav-item" href="module.html?module=schedules">Jadwal Kuliah</a>
+<p class="nav-label">PEOPLE</p><a class="nav-item" href="data-master.html">Mahasiswa</a><a class="nav-item" href="dosen.html">Dosen</a>
+<p class="nav-label">ASSESSMENT</p><a class="nav-item" href="module.html?module=assignments">Tugas</a><a class="nav-item" href="module.html?module=submissions">Pengumpulan</a><a class="nav-item" href="module.html?module=exams">Ujian</a><a class="nav-item" href="module.html?module=grades">Nilai</a>
+<p class="nav-label">REPORTS</p><a class="nav-item" href="report.html">Laporan Akademik</a>
+<p class="nav-label">SYSTEM</p><a class="nav-item" href="module.html?module=announcements">Pengumuman</a><a class="nav-item" href="module.html?module=settings">Pengaturan</a><p class="nav-label">ACCOUNT</p><a class="nav-item" href="../login.html">Keluar</a>
+</nav><div class="sidebar-footer"><span>© 2026 NEXORA LMS</span></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><div class="search">NEXORA LMS · Administrasi Akademik</div><div class="topbar-actions"><span class="semester">● Semester Ganjil 2026/2027</span><span class="avatar">AD</span></div></header>
+<section class="content">
+<div class="page-heading"><div><p class="eyebrow" id="moduleEyebrow">ACADEMIC MANAGEMENT</p><h1 id="moduleTitle">Modul Akademik</h1><p id="moduleDescription">Kelola data akademik dalam satu tempat.</p></div></div>
+<div class="stats-grid"><article class="card stat-card"><span>Total Data</span><strong id="moduleTotal">0</strong><small>Data tersimpan di browser ini</small></article><article class="card stat-card"><span>Status</span><strong id="moduleStatus">Siap</strong><small>CRUD lokal aktif</small></article><article class="card stat-card"><span>Penyimpanan</span><strong style="font-size:19px">Lokal</strong><small>LocalStorage browser</small></article></div>
+<div class="module-layout">
+<section class="module-panel"><h2 id="formHeading">Tambah Data</h2><form id="moduleForm" class="module-form"></form><p class="module-note">Data disimpan pada browser/perangkat ini menggunakan database lokal NEXORA. Untuk penggunaan multi-pengguna secara real-time, diperlukan backend/database server.</p></section>
+<section class="module-panel"><h2>Daftar Data</h2><input id="moduleSearch" class="module-search" type="search" placeholder="Cari data..." aria-label="Cari data"><div class="module-table-wrap"><table class="module-table"><thead id="moduleHead"></thead><tbody id="moduleBody"></tbody></table></div></section>
+</div>
+</section></main></div>
+<script src="../assets/js/app.js"></script>
+  <script src="../assets/js/demo-seed.js"></script><script src="../assets/js/final-seed.js"></script>
+  <script src="../assets/js/final-access.js"></script><script src="../assets/js/modules.js"></script>
+</body></html>

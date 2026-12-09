@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Mata Kuliah — NEXORA LMS</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .course-page{--primary:#4f46e5;--primary-soft:#eeecff;--text:#172033;--muted:#667085;--border:#eaecf0;--success:#12b76a;--warning:#f79009;--danger:#e11d48;color:var(--text)}
+    .course-page .page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
+    .course-page .page-heading h1{font-size:28px;line-height:1.2;letter-spacing:-.025em;margin:0 0 6px}
+    .course-page .page-heading p{margin:0;color:var(--muted);font-size:13px}
+    .course-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:10px;background:#fff;color:#344054;font:inherit;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;transition:.18s}
+    .course-btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #17203312}
+    .course-btn.primary{background:#4f46e5 !important;border-color:#4f46e5 !important;color:#fff !important;opacity:1 !important}
+    .course-btn.primary:disabled,.course-btn.primary[disabled]{background:#a5b4fc !important;border-color:#a5b4fc !important;color:#fff !important;opacity:1 !important;cursor:not-allowed}
+    .course-modal-foot .course-btn.primary{min-width:170px;box-shadow:0 5px 12px #4f46e533}
+    .course-modal-foot .course-btn.primary:not(:disabled):hover{background:#4338ca !important;border-color:#4338ca !important}
+    .course-btn.danger{color:var(--danger);background:#fff1f2;border-color:#ffe4e6}
+    .course-btn.small{min-height:32px;padding:0 10px;font-size:11px}
+    .course-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+    .course-stat{background:#fff;border:1px solid var(--border);border-radius:15px;padding:18px;box-shadow:0 5px 18px #10182808;min-width:0}
+    .course-stat .label{font-size:11px;font-weight:700;color:var(--muted)}
+    .course-stat strong{display:block;font-size:27px;line-height:1.2;margin-top:10px;letter-spacing:-.03em}
+    .course-stat small{display:block;color:#98a2b3;font-size:11px;margin-top:6px}
+    .course-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 5px 18px #10182808}
+    .course-toolbar{display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(3,minmax(130px,1fr)) auto;gap:9px;margin-bottom:15px}
+    .course-control{width:100%;min-height:40px;padding:0 11px;border:1px solid #dfe3eb;border-radius:9px;background:#fff;color:#344054;font:inherit;font-size:12px;outline:none}
+    .course-control:focus{border-color:#818cf8;box-shadow:0 0 0 3px #4f46e51a}
+    .course-table-wrap{width:100%;overflow-x:auto;border:1px solid #eef0f5;border-radius:12px}
+    .course-table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}
+    .course-table th{padding:12px 13px;text-align:left;background:#f8f9fc;color:#667085;font-size:10px;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
+    .course-table td{padding:13px;border-top:1px solid #f0f1f5;vertical-align:middle}
+    .course-table tbody tr:hover{background:#fbfbff}
+    .course-code{display:inline-block;font-weight:800;color:#4f46e5;background:#f0efff;border-radius:7px;padding:5px 7px;white-space:nowrap}
+    .course-name{font-weight:750;color:#172033}
+    .course-sub{font-size:11px;color:#98a2b3;margin-top:4px}
+    .course-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:750;white-space:nowrap}
+    .course-pill.active{background:#ecfdf3;color:#027a48}
+    .course-pill.inactive{background:#fff1f2;color:#be123c}
+    .course-actions{display:flex;gap:6px;align-items:center}
+    .course-icon-btn{width:31px;height:31px;display:inline-grid;place-items:center;border:1px solid #e6e8ef;border-radius:8px;background:#fff;cursor:pointer;color:#475467}
+    .course-icon-btn:hover{background:#f4f3ff;color:#4f46e5}
+    .course-empty{padding:40px 18px;text-align:center;color:#667085}
+    .course-empty strong{display:block;color:#344054;margin-bottom:6px}
+    .course-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;color:#667085;font-size:11px}
+    .course-pagination{display:flex;align-items:center;gap:6px}
+    .course-pagination button{min-width:30px;height:30px;border:1px solid #e4e7ec;background:#fff;border-radius:8px;cursor:pointer;color:#344054}
+    .course-pagination button.active{background:#4f46e5;border-color:#4f46e5;color:#fff}
+    .course-pagination button:disabled{opacity:.4;cursor:not-allowed}
+    .course-modal-backdrop{position:fixed;inset:0;background:#10182880;display:none;align-items:center;justify-content:center;padding:18px;z-index:1200}
+    .course-modal-backdrop.open{display:flex}
+    .course-modal{width:min(640px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 70px #10182840}
+    .course-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:20px 22px;border-bottom:1px solid #eaecf0}
+    .course-modal-head h2{font-size:18px;margin:0 0 5px}
+    .course-modal-head p{font-size:12px;color:#667085;margin:0}
+    .course-modal-body{padding:22px}
+    .course-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .course-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .course-field.full{grid-column:1/-1}
+    .course-field label{font-size:12px;font-weight:750;color:#344054}
+    .course-field label span{color:#e11d48}
+    .course-field .course-control{min-height:42px}
+    .course-hint{font-size:10px;color:#98a2b3;line-height:1.5}
+    .course-modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:16px 22px;border-top:1px solid #eaecf0;background:#fcfcfd}
+    .course-notice{display:none;margin-bottom:14px;padding:11px 13px;border-radius:10px;font-size:12px}
+    .course-notice.show{display:block}
+    .course-notice.error{color:#b42318;background:#fef3f2;border:1px solid #fee4e2}
+    .course-notice.success{color:#027a48;background:#ecfdf3;border:1px solid #d1fadf}
+    .course-help{display:flex;align-items:flex-start;gap:10px;margin-top:15px;padding:13px;border:1px solid #e5e7ff;background:#f8f7ff;border-radius:11px;color:#5550a7;font-size:11px;line-height:1.6}
+    @media(max-width:1000px){.course-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.course-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.course-toolbar .search-control{grid-column:1/-1}}
+    @media(max-width:650px){.course-page .page-heading{align-items:flex-start;flex-direction:column}.course-page .page-heading h1{font-size:24px}.course-stats{gap:9px}.course-stat{padding:13px}.course-stat strong{font-size:23px}.course-toolbar{grid-template-columns:1fr}.course-toolbar .search-control{grid-column:auto}.course-card{padding:11px}.course-form-grid{grid-template-columns:1fr}.course-field.full{grid-column:auto}.course-footer{align-items:flex-start;flex-direction:column}.course-modal-head,.course-modal-body{padding:17px}}
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">N</div><div><strong>NEXORA LMS</strong><span>Higher Ed Administration</span></div></div>
+      <nav class="nav" aria-label="Navigasi utama">
+<p class="nav-label">OVERVIEW</p>
+<a class="nav-item" href="../index.html">Dashboard</a>
+<p class="nav-label">ACADEMIC</p>
+<a class="nav-item active" href="../pages/master-mata-kuliah.html" aria-current="page">Mata Kuliah</a>
+<a class="nav-item" href="../pages/kelas.html">Kelas Perkuliahan</a>
+<a class="nav-item" href="../pages/module.html?module=materials">Materi Pembelajaran</a>
+<a class="nav-item" href="../pages/module.html?module=schedules">Jadwal Kuliah</a>
+<p class="nav-label">PEOPLE</p>
+<a class="nav-item" href="../pages/data-master.html">Mahasiswa</a>
+<a class="nav-item" href="../pages/dosen.html">Dosen</a>
+<p class="nav-label">ASSESSMENT</p>
+<a class="nav-item" href="../pages/module.html?module=assignments">Tugas</a>
+<a class="nav-item" href="../pages/module.html?module=submissions">Pengumpulan</a>
+<a class="nav-item" href="../pages/module.html?module=exams">Ujian</a>
+<a class="nav-item" href="../pages/module.html?module=grades">Nilai</a>
+<p class="nav-label">REPORTS</p>
+<a class="nav-item" href="../pages/report.html">Laporan Akademik</a>
+<p class="nav-label">SYSTEM</p>
+<a class="nav-item" href="../pages/module.html?module=announcements">Pengumuman</a>
+<a class="nav-item" href="../pages/module.html?module=settings">Pengaturan</a>
+<p class="nav-label">ACCOUNT</p>
+<a class="nav-item" href="../login.html">Keluar</a>
+</nav>
+      <div class="sidebar-footer"><span>NEXORA LMS</span></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi">☰</button>
+        <div class="search"><span>⌕</span><span>Master data akademik</span></div>
+        <div class="topbar-actions"><span class="semester">● Semester Ganjil 2026/2027</span><span class="avatar">AD</span></div>
+      </header>
+      <section class="content course-page">
+        <div class="page-heading">
+          <div><p class="eyebrow">ACADEMIC MANAGEMENT / MASTER DATA</p><h1>Master Mata Kuliah</h1><p>Kelola kode, nama, SKS, semester, program studi, dan dosen pengampu dalam satu tempat.</p></div>
+          <button class="course-btn primary" type="button" id="addCourseBtn">＋ Tambah Mata Kuliah</button>
+        </div>
+        <div id="notice" class="course-notice" role="status" aria-live="polite"></div>
+        <div class="course-stats">
+          <article class="course-stat"><div class="label">TOTAL MATA KULIAH</div><strong id="statTotal">0</strong><small>Seluruh data terdaftar</small></article>
+          <article class="course-stat"><div class="label">MATA KULIAH AKTIF</div><strong id="statActive">0</strong><small>Siap digunakan untuk kelas</small></article>
+          <article class="course-stat"><div class="label">TOTAL BEBAN SKS</div><strong id="statSks">0</strong><small>Akumulasi SKS seluruh mata kuliah</small></article>
+          <article class="course-stat"><div class="label">PROGRAM STUDI</div><strong id="statPrograms">0</strong><small>Program studi yang terhubung</small></article>
+        </div>
+        <article class="course-card">
+          <div class="course-toolbar">
+            <input class="course-control search-control" id="courseSearch" type="search" placeholder="Cari kode atau nama mata kuliah..." aria-label="Cari mata kuliah">
+            <select class="course-control" id="filterSemester" aria-label="Filter semester"><option value="">Semua semester</option></select>
+            <select class="course-control" id="filterProgram" aria-label="Filter program studi"><option value="">Semua program studi</option></select>
+            <select class="course-control" id="filterStatus" aria-label="Filter status"><option value="">Semua status</option><option value="Aktif">Aktif</option><option value="Nonaktif">Nonaktif</option></select>
+            <button class="course-btn" id="exportCoursesBtn" type="button">⇩ Ekspor CSV</button>
+          </div>
+          <div class="course-table-wrap">
+            <table class="course-table">
+              <thead><tr><th>Kode</th><th>Mata Kuliah</th><th>Program Studi</th><th>Semester</th><th>SKS</th><th>Dosen Pengampu</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="courseTableBody"></tbody>
+            </table>
+            <div class="course-empty" id="courseEmpty" hidden><strong>Tidak ada data mata kuliah</strong><span>Coba ubah kata kunci/filter atau tambahkan mata kuliah baru.</span></div>
+          </div>
+          <div class="course-footer"><span id="courseCount">Menampilkan 0 data</span><div class="course-pagination" id="coursePagination"></div></div>
+        </article>
+        <div class="course-help"><span>ⓘ</span><div><strong>Data terintegrasi.</strong> Halaman ini membaca dan menyimpan koleksi <code>courses</code> melalui <code>NEXORA</code>. Data mata kuliah yang diubah di sini akan menggunakan database LocalStorage utama, bukan penyimpanan terpisah.</div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="course-modal-backdrop" id="courseModalBackdrop" role="presentation">
+    <section class="course-modal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+      <div class="course-modal-head"><div><h2 id="courseModalTitle">Tambah Mata Kuliah</h2><p>Lengkapi informasi akademik di bawah ini.</p></div><button type="button" class="course-icon-btn" id="closeCourseModal" aria-label="Tutup">✕</button></div>
+      <form id="courseForm" novalidate>
+        <div class="course-modal-body">
+          <div class="course-form-grid">
+            <div class="course-field"><label for="courseCode">Kode Mata Kuliah <span>*</span></label><input class="course-control" id="courseCode" name="code" maxlength="20" required placeholder="Contoh: TI701"><span class="course-hint">Kode harus unik.</span></div>
+            <div class="course-field"><label for="courseName">Nama Mata Kuliah <span>*</span></label><input class="course-control" id="courseName" name="name" maxlength="120" required placeholder="Contoh: Pemrograman Web II"></div>
+            <div class="course-field"><label for="courseSks">Jumlah SKS <span>*</span></label><select class="course-control" id="courseSks" name="sks" required><option value="">Pilih SKS</option><option value="1">1 SKS</option><option value="2">2 SKS</option><option value="3">3 SKS</option><option value="4">4 SKS</option><option value="5">5 SKS</option><option value="6">6 SKS</option></select></div>
+            <div class="course-field"><label for="courseSemester">Semester <span>*</span></label><select class="course-control" id="courseSemester" name="semesterId" required><option value="">Pilih semester</option></select></div>
+            <div class="course-field"><label for="courseProgram">Program Studi <span>*</span></label><select class="course-control" id="courseProgram" name="programId" required><option value="">Pilih program studi</option></select></div>
+            <div class="course-field"><label for="courseLecturer">Dosen Pengampu</label><select class="course-control" id="courseLecturer" name="lecturerId"><option value="">Belum ditentukan</option></select></div>
+            <div class="course-field full"><label for="courseStatus">Status</label><select class="course-control" id="courseStatus" name="status"><option value="Aktif">Aktif</option><option value="Nonaktif">Nonaktif</option></select></div>
+          </div>
+        </div>
+        <div class="course-modal-foot"><button class="course-btn" type="button" id="cancelCourseBtn">Batal</button><button class="course-btn primary" type="submit" id="saveCourseBtn">Simpan Mata Kuliah</button></div>
+      </form>
+    </section>
+  </div>
+
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/demo-seed.js"></script><script src="../assets/js/final-seed.js"></script>
+  <script src="../assets/js/final-access.js"></script>
+  <script>
+  (() => {
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const pageSize = 8;
+    let currentPage = 1;
+    let editingId = null;
+    let noticeTimer = null;
+    const api = window.NEXORA;
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const norm = (value) => String(value ?? "").trim().toLowerCase();
+    const safeArray = (value) => Array.isArray(value) ? value : [];
+    const getCourses = () => safeArray(api?.getCourses?.());
+    const getPrograms = () => safeArray(api?.getPrograms?.());
+    const getSemesters = () => safeArray(api?.getSemesters?.());
+    const getLecturers = () => safeArray(api?.getLecturers?.());
+    const recordName = (record) => record?.name || record?.nama || record?.title || record?.label || record?.programName || record?.program || record?.semesterName || (record?.semester != null ? `Semester ${record.semester}` : "") || record?.code || record?.kode || "";
+    const findById = (items, id) => items.find(item => String(item.id) === String(id));
+    const showNotice = (message, type="success") => {
+      const el = $("notice"); el.textContent = message; el.className = `course-notice show ${type}`;
+      clearTimeout(noticeTimer); noticeTimer = setTimeout(() => el.classList.remove("show"), 4200);
+    };
+    const statusOf = (course) => norm(course.status) === "nonaktif" ? "Nonaktif" : "Aktif";
+    const fillSelect = (select, items, placeholder, selected="") => {
+      select.innerHTML = `<option value="">${escapeHTML(placeholder)}</option>` + items.map(item => {
+        const label = recordName(item) || item.code || item.kode || item.id;
+        return `<option value="${escapeHTML(item.id)}" ${String(item.id)===String(selected)?"selected":""}>${escapeHTML(label)}</option>`;
+      }).join("");
+    };
+    function setupSelects() {
+      const semesters = getSemesters(), programs = getPrograms(), lecturers = getLecturers();
+      fillSelect($("filterSemester"), semesters, "Semua semester", $("filterSemester").value);
+      fillSelect($("filterProgram"), programs, "Semua program studi", $("filterProgram").value);
+      fillSelect($("courseSemester"), semesters, "Pilih semester");
+      fillSelect($("courseProgram"), programs, "Pilih program studi");
+      fillSelect($("courseLecturer"), lecturers, "Belum ditentukan");
+      // Keep a usable option when a reference collection is empty.
+      if (!semesters.length) $("courseSemester").innerHTML = '<option value="">Data semester belum tersedia</option>';
+      if (!programs.length) $("courseProgram").innerHTML = '<option value="">Data program studi belum tersedia</option>';
+    }
+    function filteredCourses() {
+      const q = norm($("courseSearch").value), semester = $("filterSemester").value, program = $("filterProgram").value, status = $("filterStatus").value;
+      return getCourses().filter(course => {
+        const lecturer = findById(getLecturers(), course.lecturerId);
+        const matchesText = !q || [course.code, course.name, recordName(lecturer)].some(v => norm(v).includes(q));
+        return matchesText && (!semester || String(course.semesterId)===semester) && (!program || String(course.programId)===program) && (!status || statusOf(course)===status);
+      }).sort((a,b) => String(a.code||"").localeCompare(String(b.code||""), "id"));
+    }
+    function renderStats() {
+      const courses = getCourses();
+      $("statTotal").textContent = courses.length.toLocaleString("id-ID");
+      $("statActive").textContent = courses.filter(c => statusOf(c)==="Aktif").length.toLocaleString("id-ID");
+      $("statSks").textContent = courses.reduce((sum,c) => sum + (Number(c.sks)||0),0).toLocaleString("id-ID");
+      $("statPrograms").textContent = new Set(courses.map(c=>c.programId).filter(Boolean)).size.toLocaleString("id-ID");
+    }
+    function render() {
+      setupSelects(); renderStats();
+      const courses = filteredCourses(), pages = Math.max(1,Math.ceil(courses.length/pageSize));
+      currentPage = Math.min(currentPage,pages);
+      const start = (currentPage-1)*pageSize, visible = courses.slice(start,start+pageSize);
+      const programs=getPrograms(), semesters=getSemesters(), lecturers=getLecturers();
+      $("courseTableBody").innerHTML = visible.map(course => {
+        const program=findById(programs,course.programId), semester=findById(semesters,course.semesterId), lecturer=findById(lecturers,course.lecturerId);
+        const status=statusOf(course);
+        return `<tr>
+          <td><span class="course-code">${escapeHTML(course.code||"—")}</span></td>
+          <td><div class="course-name">${escapeHTML(course.name||"Tanpa nama")}</div><div class="course-sub">ID: ${escapeHTML(course.id||"—")}</div></td>
+          <td>${escapeHTML(recordName(program)||"Belum ditentukan")}</td>
+          <td>${escapeHTML(recordName(semester)||"—")}</td>
+          <td><strong>${Number(course.sks)||0}</strong> SKS</td>
+          <td>${escapeHTML(recordName(lecturer)||"Belum ditentukan")}</td>
+          <td><span class="course-pill ${status==="Aktif"?"active":"inactive"}">● ${status}</span></td>
+          <td><div class="course-actions"><button class="course-icon-btn" type="button" data-action="edit" data-id="${escapeHTML(course.id)}" aria-label="Edit ${escapeHTML(course.name)}" title="Edit">✎</button><button class="course-icon-btn" type="button" data-action="delete" data-id="${escapeHTML(course.id)}" aria-label="Hapus ${escapeHTML(course.name)}" title="Hapus">⌫</button></div></td>
+        </tr>`;
+      }).join("");
+      $("courseEmpty").hidden = visible.length > 0;
+      $("courseCount").textContent = courses.length ? `Menampilkan ${start+1}–${Math.min(start+pageSize,courses.length)} dari ${courses.length} mata kuliah` : "Menampilkan 0 data";
+      $("coursePagination").innerHTML = `<button type="button" data-page="${currentPage-1}" ${currentPage<=1?"disabled":""} aria-label="Halaman sebelumnya">‹</button>` +
+        Array.from({length:pages},(_,i)=>i+1).map(n=>`<button type="button" data-page="${n}" class="${n===currentPage?"active":""}" aria-label="Halaman ${n}">${n}</button>`).join("") +
+        `<button type="button" data-page="${currentPage+1}" ${currentPage>=pages?"disabled":""} aria-label="Halaman berikutnya">›</button>`;
+    }
+    function openModal(course=null) {
+      editingId = course?.id ?? null;
+      $("courseForm").reset(); setupSelects();
+      $("courseModalTitle").textContent = editingId ? "Edit Mata Kuliah" : "Tambah Mata Kuliah";
+      $("saveCourseBtn").textContent = editingId ? "Simpan Perubahan" : "Simpan Mata Kuliah";
+      if (course) {
+        $("courseCode").value=course.code||""; $("courseName").value=course.name||"";
+        $("courseSks").value=String(course.sks??""); $("courseSemester").value=course.semesterId||"";
+        $("courseProgram").value=course.programId||""; $("courseLecturer").value=course.lecturerId||"";
+        $("courseStatus").value=statusOf(course);
+      } else { $("courseStatus").value="Aktif"; }
+      $("courseModalBackdrop").classList.add("open");
+      document.body.style.overflow="hidden";
+      setTimeout(()=>$("courseCode").focus(),50);
+    }
+    function closeModal() { $("courseModalBackdrop").classList.remove("open"); document.body.style.overflow=""; editingId=null; }
+    function saveCourse(event) {
+      event.preventDefault();
+      if (!api || typeof api.getCourses!=="function" || typeof api.setCollection!=="function") {
+        showNotice("Database NEXORA belum termuat. Pastikan ../assets/js/app.js tersedia dan tidak ada error JavaScript.", "error"); return;
+      }
+      const code=$("courseCode").value.trim().toUpperCase(), name=$("courseName").value.trim(), sks=Number($("courseSks").value);
+      const semesterId=$("courseSemester").value, programId=$("courseProgram").value, lecturerId=$("courseLecturer").value, status=$("courseStatus").value;
+      if (!code || !name || !sks || !semesterId || !programId) { showNotice("Lengkapi kode, nama, SKS, semester, dan program studi.", "error"); return; }
+      const courses=getCourses();
+      if (courses.some(c=>norm(c.code)===norm(code) && String(c.id)!==String(editingId))) { showNotice("Kode mata kuliah sudah digunakan. Gunakan kode yang berbeda.", "error"); $("courseCode").focus(); return; }
+      const now=new Date().toISOString();
+      const wasEditing = Boolean(editingId);
+      let next;
+      if (editingId) {
+        let found=false;
+        next=courses.map(c=>{ if(String(c.id)!==String(editingId)) return c; found=true; return {...c,code,name,sks,semesterId,programId,lecturerId:lecturerId||"",status,updatedAt:now}; });
+        if(!found){showNotice("Data yang diedit tidak ditemukan. Daftar diperbarui.", "error"); closeModal(); render(); return;}
+      } else {
+        const id="mk_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);
+        next=[...courses,{id,code,name,sks,semesterId,programId,lecturerId:lecturerId||"",status,createdAt:now,updatedAt:now}];
+      }
+      try { api.setCollection("courses",next); closeModal(); currentPage=1; render(); showNotice(wasEditing?"Perubahan mata kuliah berhasil disimpan.":"Mata kuliah berhasil ditambahkan."); }
+      catch(error){ console.error(error); showNotice("Gagal menyimpan data. Periksa kapasitas LocalStorage browser.", "error"); }
+    }
+    function deleteCourse(id) {
+      const course=getCourses().find(c=>String(c.id)===String(id)); if(!course)return;
+      const relatedClasses=safeArray(api?.getClasses?.()).filter(item=>String(item.courseId)===String(id));
+      const warning=relatedClasses.length ? `\n\nPerhatian: ${relatedClasses.length} kelas terhubung ke mata kuliah ini.` : "";
+      if(!confirm(`Hapus mata kuliah "${course.name}" (${course.code})?${warning}\nTindakan ini tidak dapat dibatalkan.`))return;
+      try { api.setCollection("courses",getCourses().filter(c=>String(c.id)!==String(id))); render(); showNotice("Mata kuliah berhasil dihapus."); }
+      catch(error){console.error(error);showNotice("Gagal menghapus mata kuliah.","error");}
+    }
+    function exportCSV() {
+      const courses=filteredCourses(), programs=getPrograms(), semesters=getSemesters(), lecturers=getLecturers();
+      const rows=[["Kode","Nama Mata Kuliah","SKS","Semester","Program Studi","Dosen Pengampu","Status"],...courses.map(c=>[c.code,c.name,c.sks,recordName(findById(semesters,c.semesterId)),recordName(findById(programs,c.programId)),recordName(findById(lecturers,c.lecturerId)),statusOf(c)])];
+      const csv=rows.map(row=>row.map(value=>`"${String(value??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+      const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"}), url=URL.createObjectURL(blob), a=document.createElement("a");
+      a.href=url; a.download="nexora-master-mata-kuliah.csv"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showNotice(`${courses.length} data mata kuliah diekspor ke CSV.`);
+    }
+    $("addCourseBtn").addEventListener("click",()=>openModal());
+    $("closeCourseModal").addEventListener("click",closeModal); $("cancelCourseBtn").addEventListener("click",closeModal);
+    $("courseModalBackdrop").addEventListener("click",e=>{if(e.target===$("courseModalBackdrop"))closeModal();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+    $("courseForm").addEventListener("submit",saveCourse);
+    ["courseSearch","filterSemester","filterProgram","filterStatus"].forEach(id=>$(id).addEventListener(id==="courseSearch"?"input":"change",()=>{currentPage=1;render();}));
+    $("courseTableBody").addEventListener("click",e=>{
+      const btn=e.target.closest("button[data-action]"); if(!btn)return;
+      const course=getCourses().find(c=>String(c.id)===String(btn.dataset.id)); if(!course)return;
+      if(btn.dataset.action==="edit")openModal(course); else if(btn.dataset.action==="delete")deleteCourse(course.id);
+    });
+    $("coursePagination").addEventListener("click",e=>{const btn=e.target.closest("button[data-page]");if(!btn||btn.disabled)return;currentPage=Number(btn.dataset.page);render();});
+    $("exportCoursesBtn").addEventListener("click",exportCSV);
+    $("menuToggle")?.addEventListener("click",()=> $("appShell")?.classList.toggle("sidebar-open"));
+    $("sidebarOverlay")?.addEventListener("click",()=> $("appShell")?.classList.remove("sidebar-open"));
+    $("sidebar")?.querySelectorAll("a.nav-item").forEach(link=>link.addEventListener("click",()=> $("appShell")?.classList.remove("sidebar-open")));
+    if(!api || typeof api.getCourses!=="function" || typeof api.setCollection!=="function") {
+      showNotice("Database NEXORA belum terdeteksi. Periksa path app.js: ../assets/js/app.js.", "error");
+    }
+    render();
+  })();
+  </script>
+</body>
+</html>
